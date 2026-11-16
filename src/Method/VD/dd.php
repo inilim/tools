@@ -11,6 +11,9 @@ namespace Inilim\Tool\Method\VD;
  */
 function dd(...$v)
 {
+    if ([] === $v) {
+        return;
+    }
     \ob_start();
     \var_dump(...$v);
     $t = \preg_replace('#\]\=\>[\n\r\t\s]++#', '] => ', \strval(\ob_get_clean()));
