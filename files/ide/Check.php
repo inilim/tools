@@ -28,6 +28,28 @@ class Check
 
         /**
  * @author Inilim
+ * @psalm-assert-if-true iterable<false> $value
+ * @phpstan-assert-if-true iterable<false> $value
+ * 
+ * @param mixed $value
+ */
+    static function allBoolFalse($value): bool {
+        throw new \Exception;
+    }
+
+        /**
+ * @author Inilim
+ * @psalm-assert-if-true iterable<true> $value
+ * @phpstan-assert-if-true iterable<true> $value
+ * 
+ * @param mixed $value
+ */
+    static function allBoolTrue($value): bool {
+        throw new \Exception;
+    }
+
+        /**
+ * @author Inilim
  * @psalm-pure
  * @param mixed  $value
  * @param mixed[] $values
