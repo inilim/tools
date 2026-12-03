@@ -29,6 +29,16 @@ A library that gathers all possible PHP functions in one place with a lazy loadi
 
 ## 🌟 Usage Features
 
+### 🚀 Getting a Closure
+
+Closure objects are obtained through generated proxy classes under `\Inilim\Tool\Closure\`. Each static method returns a `\Closure` and preserves parameter and return types for IDE and static analysis.
+
+```php
+use \Inilim\Tool\Closure\Arr as ArrClosure;
+
+$sortBy = ArrClosure::sortBy();
+```
+
 ### 🚀 Inside a Loop
 
 #### Bad
@@ -43,10 +53,10 @@ foreach($array as $item){
 ```
 #### Good
 ```php
-use \Inilim\Tool\Arr;
+use \Inilim\Tool\Closure\Arr as ArrClosure;
 
 $array = [/** big array */];
-$sortBy = Arr::__asClosure('sortBy');
+$sortBy = ArrClosure::sortBy();
 
 foreach($array as $item){
     $sortBy($item, 'key');
@@ -56,13 +66,13 @@ foreach($array as $item){
 ### 🚀 Modifying an argument by reference "&"
 
 ```php
-use \Inilim\Tool\Arr;
+use \Inilim\Tool\Closure\Arr as ArrClosure;
 
 $array = ['a' => 1, 'b' => 2];
 
 // Since the call goes through __callStatic(), arguments cannot be passed by reference.
-// Such functions return a \Closure object with the implementation.
-Arr::pull()($array, 'a');
+// Closure proxies return a \Closure object with the implementation.
+ArrClosure::pull()($array, 'a');
 
 /**
  * $array ['b' => 2]

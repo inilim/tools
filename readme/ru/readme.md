@@ -29,6 +29,16 @@
 
 ## 🌟 Особенности использования
 
+### 🚀 Получение Closure
+
+Объекты Closure теперь получаются через сгенерированные прокси-классы в `\Inilim\Tool\Closure\`. Каждый статический метод возвращает `\Closure` и сохраняет типы параметров и возвращаемого значения для IDE и статического анализа.
+
+```php
+use \Inilim\Tool\Closure\Arr as ArrClosure;
+
+$sortBy = ArrClosure::sortBy();
+```
+
 ### 🚀 Внутри цикла
 
 #### Плохо
@@ -43,10 +53,10 @@ foreach($array as $item){
 ```
 #### Хорошо
 ```php
-use \Inilim\Tool\Arr;
+use \Inilim\Tool\Closure\Arr as ArrClosure;
 
 $array = [/** big array */];
-$sortBy = Arr::__asClosure('sortBy');
+$sortBy = ArrClosure::sortBy();
 
 foreach($array as $item){
     $sortBy($item, 'key');
@@ -56,13 +66,13 @@ foreach($array as $item){
 ### 🚀 Изменение аргумента по ссылке "&"
 
 ```php
-use \Inilim\Tool\Arr;
+use \Inilim\Tool\Closure\Arr as ArrClosure;
 
 $array = ['a' => 1, 'b' => 2];
 
 // Так как вызов идет через __callStatic(), аргументы передавать по ссылке нельзя.
 // Такие функции возвращают обьект \Closure с реализацией.
-Arr::pull()($array, 'a');
+ArrClosure::pull()($array, 'a');
 
 /**
  * $array ['b' => 2]
