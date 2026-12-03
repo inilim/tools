@@ -15,6 +15,8 @@ abstract class LazyMethodAbstract
     static protected array $map = [];
 
     /**
+     * @deprecated use \Inilim\Tool\Closure\*****
+     * @internal \Inilim\Tool\Closure
      * @param string ...$name
      * @return \Closure|\Closure[]
      */
