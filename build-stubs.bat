@@ -1,0 +1,1 @@
+php build\autoide.php > build-stubs.out 2>&1

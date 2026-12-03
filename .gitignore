@@ -4,6 +4,7 @@
 /tests/*.json
 /tests/*.txt
 /files/*.txt
+*.out
 
 # Dirs
 /vendor
@@ -14,7 +15,6 @@
 /donors
 
 # Files
-/build.out
 /stan.txt
 /composer.lock
 .htaccess
