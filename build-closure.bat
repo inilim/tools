@@ -1,0 +1,1 @@
+php build\generate_closures.php > build-closure.out 2>&1

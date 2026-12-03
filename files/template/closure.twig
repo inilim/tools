@@ -1,0 +1,26 @@
+<?php
+
+namespace Inilim\Tool\Closure;
+
+use {{ link.tool|raw }} as _{{ link.nameClass }};
+
+/**
+ * Generated typed closure accessors for \{{ link.tool|raw }}.
+ */
+final class {{ link.nameClass }}
+{
+{% for name, method in methods %}
+    /**
+{% for line in method.doc_lines %}
+     * {{ line|raw }}
+{% endfor %}
+     */
+    static function {{ name }}(): \Closure
+    {
+        $closure = _{{ link.nameClass }}::__asClosure('{{ name }}');
+        /** @var {{ method.closure_signature|raw }} $closure */
+        return $closure;
+    }
+
+{% endfor %}
+}

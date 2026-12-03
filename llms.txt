@@ -2,6 +2,20 @@
 
 Language: English
 
+## Typed Closure Proxies
+
+`build/generate_closures.php` scans `src/Method/` with Symfony Finder and generates `Inilim\Tool\Closure\<Tool>` classes under `src/Closure/`. Each static method returns a `\Closure` with an explicit `@return \Closure(...): ...` docblock, so IDE autocomplete and PHPStan can see parameter and return types. Native PHP types are merged with PHPDoc `@param` / `@return` types and `@template` declarations, so types that exist only in docblocks are preserved in the closure signature:
+
+```php
+use Inilim\Tool\Closure\Arr as ArrClosure;
+
+$sortBy = ArrClosure::sortBy();
+```
+
+Generated closure accessors also preserve the source method's description and non-signature PHPDoc tags such as `@deprecated`, `@author`, `@throws`, `@ext`, `@psalm-pure`, and `@see`. Signature-only tags (`@param`, `@return`, and `@template`) are consumed to build the closure signature and are not duplicated.
+
+Run `php build/generate_closures.php` after changing a method signature or its PHPDoc types. `src/Closure/` is generated output and should be committed to git like `src/MethodMin/`.
+
 This file is the machine-oriented project guide for LLM agents and automated code assistants. It explains the purpose, architecture, runtime behavior, build pipeline, source layout, extension rules, and development workflow of the Inilim Tools project.
 
 ## Project Summary
