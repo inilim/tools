@@ -1,0 +1,576 @@
+# Inilim Tools
+
+Language: English
+
+This file is the machine-oriented project guide for LLM agents and automated code assistants. It explains the purpose, architecture, runtime behavior, build pipeline, source layout, extension rules, and development workflow of the Inilim Tools project.
+
+## Project Summary
+
+Inilim Tools is a PHP library that exposes a large collection of utility functions through a compact set of public tool classes such as `Arr`, `Str`, `File`, `Path`, `Integer`, `Json`, `Time`, and others.
+
+The central idea is lazy loading:
+
+- Public code calls static methods like `Arr::sortBy(...)`.
+- The public class does not physically declare every method.
+- Calls are resolved through `LazyMethodAbstract::__callStatic()`.
+- The corresponding implementation file is loaded only on the first call.
+- The loaded method is cached in memory for the rest of the request.
+
+This keeps unused utility code out of memory and avoids loading a large monolithic file on every request.
+
+## Requirements
+
+- PHP `>= 7.4`.
+- Required PHP extension: `ext-mbstring`.
+- Optional extensions are used only by methods that need them:
+  - `ext-zip` for `Zip`.
+  - `ext-xml` / DOM support for `Xml`.
+  - `ext-json` for JSON-related helpers.
+  - `ext-intl` where applicable.
+
+The Composer package name is `inilim/tools`.
+
+## Installation
+
+With Composer:
+
+```bash
+composer require inilim/tools
+```
+
+The package uses PSR-4 autoloading for:
+
+```text
+Inilim\Tool\ => src/
+```
+
+The human README also states that the library can be used without Composer. In that case, include the generated class definitions from `src/all.php` and keep the generated `src/MethodMin` directory available for lazy loading.
+
+With Composer:
+
+```php
+require __DIR__ . '/vendor/autoload.php';
+```
+
+Without Composer, follow the existing project integration pattern and include:
+
+```php
+require __DIR__ . '/src/all.php';
+```
+
+The lazy loader still requires files from `src/MethodMin/<Tool>/<method>.php` at runtime, so that directory must be present.
+
+## Basic Usage
+
+```php
+use Inilim\Tool\Arr;
+use Inilim\Tool\Str;
+use Inilim\Tool\Json;
+
+$sorted = Arr::sortBy($items, 'name');
+$className = Str::studly('user_profile');
+
+if (Json::is($payload)) {
+    // Json::is() is an alias for Json::isJson()
+}
+```
+
+Unknown methods throw a `RuntimeException`:
+
+```php
+throw new \RuntimeException(
+    'Call to undefined method Inilim\Tool\Method\\' . static::NAME . '\\' . $name
+);
+```
+
+## Lazy Loading Model
+
+All public tool classes extend `Inilim\Tool\LazyMethodAbstract`.
+
+Each tool class defines:
+
+```php
+protected const NAME = 'Arr';
+protected const IDX  = 0;
+protected const ALIAS = [
+    'publicAlias' => 'realMethodName',
+];
+```
+
+`NAME` maps to the source namespace and generated method directory:
+
+```text
+Inilim\Tool\Arr
+    -> Inilim\Tool\Method\Arr\<method>
+    -> src/MethodMin/Arr/<method>.php
+```
+
+`IDX` identifies the cache slot used by `LazyMethodAbstract::$map`. IDs must be unique across all tool classes.
+
+`ALIAS` maps a public static call name to the real method name. For example:
+
+- `Json::is()` maps to `Json::isJson()`.
+- `Str::pascal()` maps to `Str::studly()`.
+
+The resolver flow is:
+
+1. `ToolClass::someMethod($arg)` reaches `LazyMethodAbstract::__callStatic()`.
+2. The alias map is applied.
+3. The fully qualified function name is built as `Inilim\Tool\Method\<NAME>\<method>`.
+4. If the method was already loaded, the cached callable string is returned.
+5. Otherwise `src/MethodMin/<NAME>/<method>.php` is required.
+6. If the function exists after require, it is cached and called.
+7. If the file or function is missing, `RuntimeException` is thrown.
+
+Do not call generated `Inilim\Tool\Method\...` functions directly from application code unless you are implementing the library itself or a controlled internal integration. Use the public tool classes so lazy loading, aliases, and generated dependency guards work as intended.
+
+## Closures and Performance
+
+For hot loops or repeated calls, convert a method to a closure once:
+
+```php
+use Inilim\Tool\Arr;
+
+$sortBy = Arr::__asClosure('sortBy');
+
+foreach ($items as $item) {
+    $sortBy($item, 'key');
+}
+```
+
+`__asClosure()` accepts one or more method names:
+
+```php
+[$sortBy, $pluck] = Arr::__asClosure('sortBy', 'pluck');
+```
+
+Behavior:
+
+- One method name returns a single `\Closure`.
+- Multiple method names return a numerically indexed array of `\Closure` objects.
+- Undefined methods throw `RuntimeException`.
+
+This is recommended when:
+
+- The method is called many times in a loop.
+- You want to avoid repeated `__callStatic()` dispatch.
+- You want a normal callable for `array_map`, `array_filter`, callbacks, or dependency injection.
+
+## Methods With Reference Parameters
+
+PHP does not pass arguments by reference through `__callStatic()`. Methods that intentionally modify an argument by reference are exposed by returning a closure from the magic call.
+
+Example:
+
+```php
+use Inilim\Tool\Arr;
+
+$array = ['a' => 1, 'b' => 2];
+
+Arr::pull()($array, 'a');
+
+// $array is now ['b' => 2]
+```
+
+Use the same pattern for any generated closure-style reference method:
+
+```php
+$method = ToolClass::referenceMethod();
+$method($target, ...$args);
+```
+
+## Public Tool Classes
+
+| Class | Area |
+| --- | --- |
+| `Arr` | Array helpers. |
+| `Assert` | Assertions and validation helpers. |
+| `Check` | Boolean/check helpers. |
+| `Data` | Generic data helpers. |
+| `Double` | Float helpers. |
+| `Enum` | Enum helpers. |
+| `Exp` | Experimental helpers. |
+| `FS` | File-system helpers. |
+| `File` | File helpers. |
+| `ID` | IDs, UUIDs, and related helpers. |
+| `Integer` | Integer helpers and database integer-range constants. |
+| `Num` | Alias class extending `Integer`. |
+| `Json` | JSON helpers. Alias: `is` -> `isJson`. |
+| `Lar` | Laravel-derived miscellaneous helpers. |
+| `LarArr` | Laravel-derived array helpers. |
+| `LarExp` | Laravel-derived experimental helpers. |
+| `LarStr` | Laravel-derived string helpers. |
+| `Other` | Miscellaneous helpers. |
+| `PF` | Polyfills. Includes `MB_CASE_*` constants. |
+| `Path` | Path helpers. |
+| `Refl` | Reflection helpers. |
+| `Sql` | SQL helpers. |
+| `Str` | String helpers. Alias: `pascal` -> `studly`. |
+| `Time` | Time/date helpers. |
+| `VD` | Simple var-dumper helpers. |
+| `Xml` | XML/DOM helpers. |
+| `Zip` | ZIP archive helpers. |
+
+`Integer` contains constants for database integer ranges, including `TINY_INT`, `SMALL_INT`, `MEDIUM_INT`, `INT`, and `BIG_INT` min/max values, string forms for values that may overflow native integer representation, and length constants.
+
+## Source of Truth
+
+The source of truth for utility functions is:
+
+```text
+src/Method/<Tool>/<method>.php
+```
+
+Each public method normally lives in its own file. The file must define a single public function whose namespace and name match the tool and file:
+
+```php
+<?php
+
+namespace Inilim\Tool\Method\Str;
+
+/**
+ * Convert a value to studly caps case.
+ *
+ * @param string $value
+ * @return string
+ */
+function studly($value)
+{
+    // implementation
+}
+```
+
+Important source conventions:
+
+- The function name must match the file basename without `.php`.
+- The namespace must be `Inilim\Tool\Method\<ToolName>`.
+- Keep the public function first and clearly defined; the build script validates the first function found in the file.
+- Use `declare(strict_types=1);` when the method is safe for strict typing. Generated bundles preserve strict types only when all bundled methods are strict.
+- Use normal docblocks for IDE stubs and generated signatures.
+- Use `@skip_build` or `@build_skip` anywhere in a source file to exclude it from generated build output.
+- Files matching the configured example-file patterns are ignored.
+- Experimental or optional-extension methods should fail in the same controlled manner as the rest of the project and should be documented.
+
+Dependencies between generated functions are resolved automatically from fully qualified `Inilim\Tool\Method\...` references and from custom `@deps(...)` docblock annotations.
+
+Example dependency annotation:
+
+```php
+/**
+ * @deps(\Inilim\Tool\Method\Str\someHelper)
+ */
+```
+
+The build resolves dependencies recursively and writes dependency groups into the development SQLite database.
+
+## Generated Files
+
+Do not edit generated files by hand unless the task explicitly requires changing build output. Regenerate them through the build scripts.
+
+Generated or machine-maintained paths:
+
+| Path | Description |
+| --- | --- |
+| `src/MethodMin/` | Minified lazy-loaded method bundles. Generated from `src/Method/` and dependencies. |
+| `files/ide/` | Generated IDE stubs, one class file per tool. |
+| `src/all.php` | Generated file containing public class definitions for single-file loading. |
+| `files/build_dev.sqlite` | Development build database. Recreated by build. |
+| `files/cache/` | Twig cache. |
+| `build.out` | Windows build log produced by `build.bat`. |
+
+`src/MethodMin` is excluded from VS Code file/search views by `.vscode/settings.json`. Treat it as generated implementation output.
+
+## Build Pipeline
+
+Build entry points:
+
+```bash
+php build/build.php
+php build/autoide.php
+```
+
+Composer shortcuts:
+
+```bash
+composer build
+composer build:method
+composer build:ide
+```
+
+Windows batch script:
+
+```bat
+@echo off
+(php build\build.php & php build\autoide.php) > build.out 2>&1
+```
+
+The project also defines `build.bat` for running both build steps and redirecting all output to `build.out`.
+
+### build/build.php
+
+`build/build.php` is the main method-bundle builder.
+
+High-level steps:
+
+1. Load `build/links.php`, which registers public tool classes and their source/generated paths.
+2. Recreate the development SQLite schema from `files/sql/*.sql`.
+3. Scan each `src/Method/<Tool>` directory.
+4. Skip files containing `@skip_build` or `@build_skip`.
+5. Parse source with `nikic/php-parser`.
+6. Remove internal comments from generated function code using `CommentVisitor`.
+7. Validate that the function name matches the file name.
+8. Minify functions with the PHP code minifier unless the function has PHP attributes.
+9. Store method metadata, generated code, raw code, namespace, file path, and strict-types flag in SQLite.
+10. Resolve dependencies from fully qualified references and `@deps(...)` annotations.
+11. Store dependency groups in the `groups` table.
+12. Clear old generated files from each `src/MethodMin/<Tool>` directory.
+13. Render new lazy method bundles from Twig templates in `files/template/`.
+14. Regenerate `src/all.php` with public class definitions, including `LazyMethodAbstract` and `Num`.
+
+The build database is a development artifact. The important durable inputs are:
+
+- `build/links.php`
+- `src/Method/**/*.php`
+- `src/*.php`
+- `files/template/*.twig`
+- `files/sql/*.sql`
+- `files/psalm-type.php`
+
+### Generated Method Bundles
+
+Generated method files under `src/MethodMin` are self-contained enough for lazy loading. They may contain:
+
+- The requested main function.
+- Required dependency functions.
+- Namespace blocks grouped by dependency namespace.
+- Guards using `__definedIfNot()` to avoid redeclaring shared helper functions.
+- Strict-types declaration when all bundled methods are strict.
+
+The templates used for generation include:
+
+- `withoutDeps.twig` for methods without dependencies.
+- `withDepsGroupNamespace.twig` for methods with dependencies grouped by namespace.
+- `withDeps.twig` and `withDepsVar.twig` as additional build templates.
+
+### build/autoide.php
+
+`build/autoide.php` generates IDE stubs under `files/ide/`.
+
+It:
+
+1. Clears the old `files/ide` output.
+2. Scans `src/Method/<Tool>` files.
+3. Skips `@skip_build` / `@build_skip` files.
+4. Parses the first function in each file.
+5. Extracts the docblock and signature.
+6. Adds alias signatures from the public class `ALIAS` constant.
+7. Renders one stub class per tool using `files/template/ide.twig`.
+
+Generated IDE stubs make static analysis and autocomplete aware of magic methods. They contain signatures and docblocks, with bodies that throw an exception because they are only stubs.
+
+Functions whose names start with `__` are skipped by IDE stub generation and are treated as internal helpers.
+
+## Adding or Changing a Method
+
+Use this workflow:
+
+1. Add or edit a file under `src/Method/<Tool>/<method>.php`.
+2. Ensure the function name matches the file name.
+3. Ensure the namespace is `Inilim\Tool\Method\<Tool>`.
+4. Add a complete docblock and correct parameter/return types.
+5. Add `declare(strict_types=1);` if the implementation is strict-safe.
+6. Add dependency annotations only when the dependency is not discoverable from fully qualified references.
+7. If this is an alias, update `ALIAS` in the public tool class.
+8. Run the build:
+
+```bash
+composer build
+```
+
+or:
+
+```bash
+php build/build.php
+php build/autoide.php
+```
+
+9. Run tests and static analysis.
+
+Do not manually create `src/MethodMin` files as the primary implementation. They will be overwritten by the build.
+
+## Adding a New Tool Class
+
+To add a new public tool class:
+
+1. Create `src/<Tool>.php`.
+2. Extend `Inilim\Tool\LazyMethodAbstract`.
+3. Define a unique `NAME`.
+4. Define a unique `IDX`.
+5. Add aliases to `ALIAS` if needed.
+6. Create `src/Method/<Tool>/`.
+7. Register the class in `build/links.php` by adding it to the `$clasess` list.
+8. Add methods under `src/Method/<Tool>/`.
+9. Run the build and IDE generation.
+
+Example skeleton:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace Inilim\Tool;
+
+final class Example extends \Inilim\Tool\LazyMethodAbstract
+{
+    protected const NAME = 'Example',
+        IDX = 27;
+}
+```
+
+IDX values must not collide with existing tool classes. Existing public IDs currently cover 0 through 26 (with `Num` as an alias of `Integer`, not a separate lazy method cache).
+
+## Development Commands
+
+The Composer scripts target a `php74` binary in the development environment:
+
+```bash
+composer unit
+composer unit:check
+composer stan
+composer stan:check
+```
+
+Equivalent commands from the project:
+
+```bash
+php74 vendor/bin/phpunit
+php74 vendor/bin/phpunit tests
+php74 vendor/bin/phpstan
+php74 vendor/bin/phpstan analyze
+```
+
+Build commands:
+
+```bash
+composer build
+composer build:method
+composer build:ide
+```
+
+Test and benchmark namespace roots:
+
+```text
+Inilim\Tool\Test\  => tests/
+Inilim\Tool\Bench\ => bench/src/
+Inilim\Tool\Build\ => build/src/
+```
+
+## Development Rules
+
+- Keep `readme.md` up to date when it exists.
+- Keep `llms.txt` up to date and write it in English.
+- Prefer the established source layout and build scripts over manually editing generated output.
+- Keep public method names, file names, and namespaces aligned.
+- Preserve compatibility with PHP 7.4.
+- Do not add runtime dependencies without a clear need; the core library aims to be dependency-light.
+- Use optional-extension helpers only when the relevant extension is available.
+- Use `@skip_build` or `@build_skip` only for intentionally excluded source files.
+- Add `@deps(...)` when a dependency is not expressed as a fully qualified call or class reference.
+- Document behavior, side effects, exceptions, and reference arguments in docblocks.
+- For methods with reference arguments, document and preserve the closure-returning call pattern.
+- For hot paths, expose and document the `__asClosure()` usage pattern.
+- Keep generated IDE stubs and lazy bundles reproducible by running both builders.
+- Rebuild after changing `build/links.php`, public class constants, method files, or templates.
+
+## Common Issues
+
+### Undefined method at runtime
+
+Possible causes:
+
+- Typo in the method name.
+- Missing alias mapping.
+- Missing generated file under `src/MethodMin/<Tool>/<method>.php`.
+- The source method was excluded with `@skip_build` or `@build_skip`.
+- The build was not run after adding the method.
+
+Run:
+
+```bash
+composer build
+```
+
+### Missing IDE signature
+
+Run:
+
+```bash
+composer build:ide
+```
+
+or:
+
+```bash
+php build/autoide.php
+```
+
+### Dependency function missing
+
+Add a fully qualified `Inilim\Tool\Method\...` reference if possible. If the dependency is indirect, add `@deps(...)` and rebuild.
+
+### Build validation error
+
+Check that:
+
+- The method file name matches the function name.
+- The function is in the expected namespace.
+- The public class is registered in `build/links.php`.
+- The `IDX` value is unique.
+- The source file does not accidentally contain a conflicting top-level function.
+
+### Reference argument not modified
+
+Remember:
+
+```php
+ToolClass::method($target);
+```
+
+does not pass `$target` by reference through `__callStatic()`.
+
+Use:
+
+```php
+ToolClass::method()($target, ...$args);
+```
+
+## Design Constraints and Notes for AI Agents
+
+- The public API is intentionally magic-method based.
+- IDE and static-analysis visibility comes from generated stubs, not from real methods in the public classes.
+- The generated function namespace is an implementation namespace, not the primary application API.
+- A method can be ordinary, aliased, dependency-bundled, closure-returning, or strict-type-sensitive.
+- Never assume that adding a file under `src/Method` alone is enough; the build must regenerate `src/MethodMin` and IDE stubs.
+- Never assume that editing `src/MethodMin` is durable; it is generated output.
+- When changing a public tool class constant such as `NAME`, `IDX`, or `ALIAS`, rebuild both method bundles and IDE stubs.
+- When adding a new tool class, update `build/links.php` and choose an unused `IDX`.
+- The SQLite build database is disposable and may be recreated.
+- Generated method files may contain multiple namespace blocks and guarded functions due to dependency bundling.
+- The project targets PHP 7.4; do not introduce syntax or features requiring newer PHP unless the project explicitly decides to raise the platform.
+
+## Documentation
+
+Human-facing README content currently lives under:
+
+```text
+readme/en/readme.md
+```
+
+The root `llms.txt` is the English machine-oriented explanation for LLM agents and automated development tools.
+
+Keep both files consistent when architecture, public classes, build behavior, or required development workflow changes.
+
+## License
+
+No license information is present in the supplied project context. Do not infer or add a license without confirmation from the project owner.
