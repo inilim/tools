@@ -1,1 +1,1 @@
-(php build\build.php & php build\autoide.php) > build.out 2>&1
+(php build\build.php & php build\generate_closures.php & php build\autoide.php) > build.out 2>&1
