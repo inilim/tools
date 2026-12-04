@@ -391,8 +391,7 @@ final class Other
 
     /**
      * [EN] the function checks whether the library is in the cloning state.
-     * [RU] функция проверяет, на�
-     * одится ли библиотека в состоянии клонирования.
+     * [RU] функция проверяет, находится ли библиотека в состоянии клонирования.
      * @author inilim
      * @todo tests
      * @return \Closure(): bool

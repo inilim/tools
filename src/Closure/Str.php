@@ -298,8 +298,6 @@ final class Str
      * @author laravel
      * 
      * Determine if a given string doesn't start with a given substring.
-     * 
-     * @phpstan-assert-if-false =non-empty-string $haystack
      * @return \Closure(string $haystack, string|iterable<string> $needles): ($needles is array{} ? true : ($haystack is non-empty-string ? bool : true))
      */
     static function doesntStartWith(): \Closure
@@ -1036,9 +1034,6 @@ final class Str
 
     /**
      * Determine if a given string starts with a given substring.
-     * 
-     * 
-     * @phpstan-assert-if-true =non-empty-string $haystack
      * @return \Closure(string $haystack, string|iterable<string> $needles, bool $ignoreCase = false): bool
      */
     static function startsWith(): \Closure
@@ -1052,9 +1047,7 @@ final class Str
      * @deprecated use LarStr::studly()
      * 
      * Convert a value to studly caps case.
-     * @todo почемуто не отрабатывает callable как строка с namespace. function_exists выдает false, �
-     * отя функция в�
-     * одит в бандл
+     * @todo почемуто не отрабатывает callable как строка с namespace. function_exists выдает false, хотя функция входит в бандл
      * @return \Closure(string $value)
      */
     static function studly(): \Closure

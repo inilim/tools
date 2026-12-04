@@ -14,6 +14,8 @@ $sortBy = ArrClosure::sortBy();
 
 Generated closure accessors also preserve the source method's description and non-signature PHPDoc tags such as `@deprecated`, `@author`, `@throws`, `@ext`, `@psalm-pure`, and `@see`. Signature-only tags (`@param`, `@return`, and `@template`) are consumed to build the closure signature and are not duplicated.
 
+
+Assertion and method-context PHPDoc tags (`@phpstan-assert*`, `@psalm-assert*`, `@param-out`, `@phpstan-self-out`, `@psalm-self-out`, `@phpstan-this-out`, `@psalm-this-out`, and `@phpstan-if-this-is`/`@psalm-if-this-is`) are dropped from generated closure factory docblocks so parameter assertions do not leak onto parameterless methods.
 Run `php build/generate_closures.php` after changing a method signature or its PHPDoc types. `src/Closure/` is generated output and should be committed to git like `src/MethodMin/`.
 
 This file is the machine-oriented project guide for LLM agents and automated code assistants. It explains the purpose, architecture, runtime behavior, build pipeline, source layout, extension rules, and development workflow of the Inilim Tools project.

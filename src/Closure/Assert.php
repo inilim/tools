@@ -427,8 +427,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert iterable<string> $value
-     * @phpstan-assert iterable<string> $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -475,8 +473,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -493,8 +489,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -511,8 +505,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert false $value
-     * @phpstan-assert false $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -527,8 +519,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert true $value
-     * @phpstan-assert true $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -543,8 +533,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert bool $value
-     * @phpstan-assert bool $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -558,8 +546,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert class-string $value
-     * @phpstan-assert class-string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -573,8 +559,6 @@ final class Assert
 
     /**
      * @author inilim
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure($value, string $subString, bool $ingnoreCase = false, string $message = '')
@@ -604,8 +588,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -621,8 +603,6 @@ final class Assert
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value, string $message = '')
      */
     static function dir(): \Closure
@@ -634,8 +614,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -651,8 +629,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -669,8 +645,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -686,8 +660,6 @@ final class Assert
 
     /**
      * @author Inilim
-     * @psalm-assert \UnitEnum $value
-     * @phpstan-assert \UnitEnum $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -740,8 +712,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -771,8 +741,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert float $value
-     * @phpstan-assert float $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -820,8 +788,6 @@ final class Assert
     /**
      * @author guzzle/guzzle
      * @see https://datatracker.ietf.org/doc/html/rfc7230#section-3.2
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -843,8 +809,6 @@ final class Assert
      * obs-text       = %x80-FF
      * obs-fold       = CRLF 1*( SP / HTAB )
      * 
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -859,8 +823,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert class-string<ExpectedType>|ExpectedType $value
-     * @phpstan-assert class-string<ExpectedType>|ExpectedType $value
      * 
      * 
      * 
@@ -879,8 +841,6 @@ final class Assert
      * @author webmozarts/assert
      * Does strict comparison, so Assert::inArray(3, ['3']) does not pass the assertion.
      * @psalm-pure
-     * @psalm-assert T $value
-     * @phpstan-assert T $value
      * 
      * @throws \InvalidArgumentException
      * @template T of mixed
@@ -896,8 +856,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int $value
-     * @phpstan-assert int $value
      * 
      * @throws \InvalidArgumentException
      * @template T
@@ -913,8 +871,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert numeric $value
-     * @phpstan-assert numeric $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -929,8 +885,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert class-string $value
-     * @phpstan-assert class-string $value
      * 
      * 
      * 
@@ -947,8 +901,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -965,8 +917,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -983,8 +933,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -1001,8 +949,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert T|class-string<T> $value
-     * @phpstan-assert T|class-string<T> $value
      * 
      * 
      * 
@@ -1020,8 +966,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert T|class-string<T> $value
-     * @phpstan-assert T|class-string<T> $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -1038,8 +982,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert mixed[] $value
-     * @phpstan-assert mixed[] $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -1055,8 +997,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert array|\ArrayAccess $value
-     * @phpstan-assert array|\ArrayAccess $value
      * 
      * 
      * 
@@ -1072,8 +1012,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert callable $value
-     * @phpstan-assert callable $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1088,8 +1026,6 @@ final class Assert
     /**
      * @psalm-pure
      * @psalm-import-type Main_Countable from \TypeMain
-     * @psalm-assert Main_Countable $value
-     * @phpstan-assert Main_Countable $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1104,8 +1040,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert empty $value
-     * @phpstan-assert empty $value
      * 
      * 
      * 
@@ -1122,8 +1056,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert object $value
-     * @phpstan-assert object $value
      * 
      * 
      * 
@@ -1143,8 +1075,6 @@ final class Assert
      * @psalm-pure
      * 
      * 
-     * @psalm-assert T $value
-     * @phpstan-assert T $value
      * 
      * 
      * 
@@ -1161,8 +1091,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert T $value
-     * @phpstan-assert T $value
      * 
      * @throws \InvalidArgumentException
      * @template T of object
@@ -1178,8 +1106,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert iterable $value
-     * @phpstan-assert iterable $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1196,7 +1122,6 @@ final class Assert
      * 
      * @psalm-pure
      * 
-     * @psalm-assert list<mixed> $array
      * 
      * 
      * 
@@ -1213,8 +1138,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert array<string, T> $array
-     * @phpstan-assert array<string, T> $array
      * 
      * 
      * 
@@ -1232,8 +1155,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert mixed[] $value
-     * @phpstan-assert mixed[] $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1250,7 +1171,6 @@ final class Assert
      * 
      * @psalm-pure
      * 
-     * @psalm-assert non-empty-list<mixed> $array
      * 
      * 
      * 
@@ -1267,10 +1187,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert array<string, T> $array
-     * @psalm-assert !empty $array
-     * @phpstan-assert array<string, T> $array
-     * @phpstan-assert !empty $array
      * 
      * 
      * 
@@ -1288,8 +1204,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert object|class-string $value
-     * @phpstan-assert object|class-string $value
      * 
      * 
      * 
@@ -1306,8 +1220,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert object|class-string $value
-     * @phpstan-assert object|class-string $value
      * 
      * 
      * 
@@ -1340,8 +1252,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1356,8 +1266,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert array<K,mixed> $value
-     * @phpstan-assert array<K,mixed> $value
      * 
      * @throws \InvalidArgumentException
      * @template K of int|string
@@ -1389,8 +1297,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert array<K,mixed> $value
-     * @phpstan-assert array<K,mixed> $value
      * 
      * @throws \InvalidArgumentException
      * @template K of int|string
@@ -1470,8 +1376,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert lowercase-string $value
-     * @phpstan-assert lowercase-string $value
      * 
      * 
      * 
@@ -1582,8 +1486,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int<0,max> $value
-     * @phpstan-assert int<0,max> $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -1598,8 +1500,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int<min,-1> $value
-     * @phpstan-assert int<min,-1> $value
      * 
      * 
      * 
@@ -1616,8 +1516,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -1636,7 +1534,6 @@ final class Assert
      * 
      * @psalm-pure
      * 
-     * @psalm-assert !empty $value
      * 
      * 
      * 
@@ -1653,8 +1550,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -1685,8 +1580,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert !false $value
-     * @phpstan-assert !false $value
      * 
      * 
      * 
@@ -1705,8 +1598,6 @@ final class Assert
      * @author webmozarts/assert
      * Does strict comparison, so Assert::notInArray(3, ['3']) does not pass the assertion.
      * @psalm-pure
-     * @psalm-assert T1 $value
-     * @phpstan-assert T1 $value
      * 
      * @throws \InvalidArgumentException
      * @template T1 of mixed
@@ -1722,8 +1613,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert object $value
-     * @phpstan-assert object $value
      * 
      * 
      * 
@@ -1741,8 +1630,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int<0,max> $value
-     * @phpstan-assert int<0,max> $value
      * 
      * 
      * 
@@ -1759,8 +1646,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert !null $value
-     * @phpstan-assert !null $value
      * 
      * 
      * 
@@ -1794,8 +1679,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -1828,8 +1711,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -1861,8 +1742,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2199,8 +2078,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert null $value
-     * @phpstan-assert null $value
      * 
      * 
      * 
@@ -2217,8 +2094,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert numeric $value
-     * @phpstan-assert numeric $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -2233,8 +2108,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert object $value
-     * @phpstan-assert object $value
      * 
      * 
      * 
@@ -2251,8 +2124,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert object|class-string $value
-     * @phpstan-assert object|class-string $value
      * 
      * 
      * 
@@ -2368,8 +2239,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert float $value
-     * @phpstan-assert float $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -2385,8 +2254,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int<1,max>|float $value
-     * @phpstan-assert int<1,max>|float $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -2402,8 +2269,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert int<1,max> $value
-     * @phpstan-assert int<1,max> $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -2496,8 +2361,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert resource|string $value
-     * @phpstan-assert resource|string $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -2513,8 +2376,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert resource $value
-     * @phpstan-assert resource $value
      * 
      * 
      * @throws \InvalidArgumentException
@@ -2530,8 +2391,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert T2 $value
-     * @phpstan-assert T2 $value
      * 
      * 
      * 
@@ -2550,8 +2409,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert scalar $value
-     * @phpstan-assert scalar $value
      * 
      * 
      * 
@@ -2568,8 +2425,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2586,8 +2441,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2604,8 +2457,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert string|mixed[] $value
-     * @phpstan-assert string|mixed[] $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -2620,8 +2471,6 @@ final class Assert
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert string|bool $value
-     * @phpstan-assert string|bool $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')
@@ -2636,8 +2485,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * @throws \InvalidArgumentException
      * @template T
      * @return \Closure(mixed $value, string|callable $message = ''): T
@@ -2652,8 +2499,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert non-empty-string $value
-     * @phpstan-assert non-empty-string $value
      * @throws \InvalidArgumentException
      * @template T
      * @return \Closure(mixed $value, string|callable():string $message = ''): T
@@ -2668,8 +2513,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert class-string<ExpectedType> $value
-     * @phpstan-assert class-string<ExpectedType> $value
      * 
      * 
      * 
@@ -2702,8 +2545,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2719,8 +2560,6 @@ final class Assert
 
     /**
      * @author webmozarts/assert
-     * @psalm-assert array $values
-     * @phpstan-assert array $values
      * 
      * 
      * 
@@ -2737,8 +2576,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2755,8 +2592,6 @@ final class Assert
     /**
      * @author webmozarts/assert
      * @psalm-pure
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * 
      * 
      * 
@@ -2774,8 +2609,6 @@ final class Assert
      * @author webmozarts/assert
      * Checks if a value is a valid array key (int or string).
      * @psalm-pure
-     * @psalm-assert int|string $value
-     * @phpstan-assert int|string $value
      * 
      * @throws \InvalidArgumentException
      * @return \Closure(mixed $value, string $message = '')

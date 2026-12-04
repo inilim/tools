@@ -11,8 +11,6 @@ final class Check
 {
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<mixed[]> $value
-     * @phpstan-assert-if-true iterable<mixed[]> $value
      * @return \Closure($value): bool
      */
     static function allArray(): \Closure
@@ -24,8 +22,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<bool> $value
-     * @phpstan-assert-if-true iterable<bool> $value
      * @return \Closure($value): bool
      */
     static function allBool(): \Closure
@@ -37,8 +33,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<false> $value
-     * @phpstan-assert-if-true iterable<false> $value
      * @return \Closure($value): bool
      */
     static function allBoolFalse(): \Closure
@@ -50,8 +44,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<true> $value
-     * @phpstan-assert-if-true iterable<true> $value
      * @return \Closure($value): bool
      */
     static function allBoolTrue(): \Closure
@@ -75,8 +67,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<null|mixed[]> $value
-     * @phpstan-assert-if-true iterable<null|mixed[]> $value
      * @return \Closure($value): bool
      */
     static function allNullOrArray(): \Closure
@@ -88,8 +78,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<null|bool> $value
-     * @phpstan-assert-if-true iterable<null|bool> $value
      * @return \Closure($value): bool
      */
     static function allNullOrBool(): \Closure
@@ -101,8 +89,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable<string> $value
-     * @phpstan-assert-if-true iterable<string> $value
      * @return \Closure($value): bool
      */
     static function allString(): \Closure
@@ -114,8 +100,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true \ArrayAccess $value
-     * @phpstan-assert-if-true \ArrayAccess $value
      * @return \Closure($value): bool
      */
     static function arrAccess(): \Closure
@@ -127,8 +111,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true \ArrayAccess&\Traversable&\Countable $value
-     * @phpstan-assert-if-true \ArrayAccess&\Traversable&\Countable $value
      * @return \Closure($value): bool
      */
     static function arrLike(): \Closure
@@ -140,8 +122,6 @@ final class Check
 
     /**
      * @author inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value, string $subString, bool $ingnoreCase = false): bool
      */
     static function contains(): \Closure
@@ -153,8 +133,6 @@ final class Check
 
     /**
      * @psalm-import-type Main_Countable from \TypeMain
-     * @psalm-assert-if-true Main_Countable $value
-     * @phpstan-assert-if-true Main_Countable $value
      * @return \Closure($value): bool
      */
     static function countable(): \Closure
@@ -166,8 +144,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function dir(): \Closure
@@ -179,8 +155,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true \UnitEnum $value
-     * @phpstan-assert-if-true \UnitEnum $value
      * @template T of mixed
      * @return \Closure($v): bool
      */
@@ -216,8 +190,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function file(): \Closure
@@ -229,8 +201,6 @@ final class Check
 
     /**
      * @author deepseek
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @todo tests
      * @return \Closure(mixed $value): bool
      */
@@ -243,8 +213,6 @@ final class Check
 
     /**
      * @author inilim
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * @return \Closure($value): bool
      */
     static function httpHeaderName(): \Closure
@@ -256,9 +224,6 @@ final class Check
 
     /**
      * @author inilim
-     * 
-     * @psalm-assert string $value
-     * @phpstan-assert string $value
      * @return \Closure($value): bool
      */
     static function httpHeaderValue(): \Closure
@@ -270,8 +235,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true int|float $value
-     * @phpstan-assert-if-true int|float $value
      * @return \Closure($value): bool
      */
     static function intOrFloat(): \Closure
@@ -283,8 +246,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true int|float|string $value
-     * @phpstan-assert-if-true int|float|string $value
      * @return \Closure($value): bool
      */
     static function intOrFloatOrFile(): \Closure
@@ -296,8 +257,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true int|float|string $value
-     * @phpstan-assert-if-true int|float|string $value
      * @return \Closure($value): bool
      */
     static function intOrFloatOrString(): \Closure
@@ -309,8 +268,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true T|class-string<T> $value
-     * @phpstan-assert-if-true T|class-string<T> $value
      * @template T of object
      * @return \Closure(object|string $value, array $classes): bool
      */
@@ -324,8 +281,6 @@ final class Check
     /**
      * @deprecated use Check::countable
      * @psalm-pure
-     * @psalm-assert-if-true mixed[]|\Countable|\ResourceBundle|\SimpleXMLElement $value
-     * @phpstan-assert-if-true mixed[]|\Countable|\ResourceBundle|\SimpleXMLElement $value
      * @return \Closure($value): bool
      */
     static function isCountable(): \Closure
@@ -337,9 +292,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * 
-     * @psalm-assert-if-true T $value
-     * @phpstan-assert-if-true T $value
      * @return \Closure(mixed $value, array $classes): bool
      */
     static function isInstanceOfAny(): \Closure
@@ -351,8 +303,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true iterable $value
-     * @phpstan-assert-if-true iterable $value
      * @return \Closure($value): bool
      */
     static function isIterable(): \Closure
@@ -364,8 +314,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function isJson(): \Closure
@@ -376,8 +324,6 @@ final class Check
     }
 
     /**
-     * @psalm-assert-if-true list<T> $value
-     * @phpstan-assert-if-true list<T> $value
      * @template T
      * @return \Closure($value): bool
      */
@@ -390,8 +336,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true mixed[] $value
-     * @phpstan-assert-if-true mixed[] $value
      * @return \Closure($value): bool
      */
     static function isNonEmptyArray(): \Closure
@@ -403,8 +347,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true \IteratorAggregate $value
-     * @phpstan-assert-if-true \IteratorAggregate $value
      * @return \Closure($value): bool
      */
     static function iteratorAgg(): \Closure
@@ -423,9 +365,6 @@ final class Check
      * @author Danilo Correa <danilosilva87@gmail.com>
      * @author Henrique Moody <henriquemoody@gmail.com>
      * @author Inilim
-     * 
-     * @psalm-assert-if-true string|int $value
-     * @phpstan-assert-if-true string|int $value
      * @return \Closure($value): bool
      */
     static function luhnNumber(): \Closure
@@ -437,8 +376,6 @@ final class Check
 
     /**
      * @author Inilim
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function multiLineString(): \Closure
@@ -450,8 +387,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true int<0,max> $value
-     * @phpstan-assert-if-true int<0,max> $value
      * @return \Closure($value): bool
      */
     static function natural(): \Closure
@@ -462,8 +397,6 @@ final class Check
     }
 
     /**
-     * @psalm-assert-if-true !empty $value
-     * @phpstan-assert-if-true !empty $value
      * @return \Closure($value): bool
      */
     static function notEmpty(): \Closure
@@ -477,8 +410,6 @@ final class Check
      * check is valid regex
      * @author inilim
      * @psalm-pure
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function patternRegex(): \Closure
@@ -594,8 +525,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true float $value
-     * @phpstan-assert-if-true float $value
      * @return \Closure($value): bool
      */
     static function positiveFloat(): \Closure
@@ -607,8 +536,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true int<1,max>|float $value
-     * @phpstan-assert-if-true int<1,max>|float $value
      * @return \Closure($value): bool
      */
     static function positiveFloatOrInt(): \Closure
@@ -620,8 +547,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true int<1,max> $value
-     * @phpstan-assert-if-true int<1,max> $value
      * @return \Closure($value): bool
      */
     static function positiveInteger(): \Closure
@@ -636,8 +561,6 @@ final class Check
      * check is valid regex
      * @author inilim
      * @psalm-pure
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function regex(): \Closure
@@ -649,8 +572,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true resource|string $value
-     * @phpstan-assert-if-true resource|string $value
      * @return \Closure(mixed $value, ?string $type = null): bool
      */
     static function resOrStr(): \Closure
@@ -662,8 +583,6 @@ final class Check
 
     /**
      * @psalm-pure
-     * @psalm-assert-if-true resource $value
-     * @phpstan-assert-if-true resource $value
      * @return \Closure(mixed $value, ?string $type = null): bool
      */
     static function resource(): \Closure
@@ -676,8 +595,6 @@ final class Check
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert-if-true string|mixed[] $value
-     * @phpstan-assert-if-true string|mixed[] $value
      * @return \Closure($value): bool
      */
     static function strOrArr(): \Closure
@@ -690,8 +607,6 @@ final class Check
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert-if-true string|bool $value
-     * @phpstan-assert-if-true string|bool $value
      * @return \Closure($value): bool
      */
     static function strOrBool(): \Closure
@@ -704,8 +619,6 @@ final class Check
     /**
      * @author inilim
      * @psalm-pure
-     * @psalm-assert-if-true string $value
-     * @phpstan-assert-if-true string $value
      * @return \Closure($value): bool
      */
     static function uuidv7(): \Closure
@@ -718,8 +631,6 @@ final class Check
     /**
      * Checks if a value is a valid array key (int or string).
      * @psalm-pure
-     * @psalm-assert-if-true int|string $value
-     * @phpstan-assert-if-true int|string $value
      * @return \Closure($value): bool
      */
     static function validArrayKey(): \Closure

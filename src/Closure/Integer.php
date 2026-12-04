@@ -291,8 +291,6 @@ final class Integer
     /**
      * NOT like \is_numeric()
      * функция не проверяет длину значения, будет true даже с bigint и более.
-     * @psalm-assert-if-true string|int $v
-     * @phpstan-assert-if-true string|int $v
      * @return \Closure($v): bool
      */
     static function isNumeric(): \Closure

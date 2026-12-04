@@ -29,14 +29,11 @@ function generateClosuresParsePhpDocTags(string $doc): array
         return [];
     }
 
-    $lines = \preg_split('/\R/', $doc) ?: [];
+    $lines = generateClosuresDocLines($doc);
     $tags = [];
     $current = null;
 
     foreach ($lines as $line) {
-        $line = (string) \preg_replace('#^\s*/\*\*\s*#', '', $line);
-        $line = (string) \preg_replace('#\s*\*/\s*$#', '', $line);
-        $line = (string) \preg_replace('#^\s*\*\s?#', '', $line);
         $trimmed = \trim($line);
 
         if ($trimmed === '') {
@@ -72,19 +69,11 @@ function generateClosuresParsePhpDocTags(string $doc): array
  */
 function generateClosuresExtractDocLines(string $doc): array
 {
-    $doc = \trim($doc);
-    if ($doc === '') {
-        return [];
-    }
-
-    $lines = \preg_split('/\R/', $doc) ?: [];
+    $lines = generateClosuresDocLines($doc);
     $result = [];
     $currentTagIsExcluded = false;
 
     foreach ($lines as $line) {
-        $line = (string) \preg_replace('#^\s*/\*\*\s*#', '', $line);
-        $line = (string) \preg_replace('#\s*\*/\s*$#', '', $line);
-        $line = (string) \preg_replace('#^\s*\*\s?#', '', $line);
         $trimmed = \trim($line);
 
         if ($trimmed === '') {
@@ -94,10 +83,7 @@ function generateClosuresExtractDocLines(string $doc): array
         }
 
         if (\preg_match('/^@([A-Za-z0-9_-]+)\b/', $trimmed, $m)) {
-            $currentTagIsExcluded = (bool) \preg_match(
-                '/^(?:(?:phpstan|psalm)-)?(?:param|return|template(?:-covariant|-contravariant)?)$/',
-                \strtolower($m[1])
-            );
+            $currentTagIsExcluded = generateClosuresIsExcludedDocTag($m[1]);
 
             if (!$currentTagIsExcluded) {
                 $result[] = $trimmed;
@@ -129,7 +115,8 @@ function generateClosuresExtractLeadingPhpDocType(string $text): string
         return '';
     }
 
-    $length = \strlen($text);
+    $chars = generateClosuresSplitChars($text);
+    $length = \count($chars);
     $result = '';
     $paren = 0;
     $bracket = 0;
@@ -141,7 +128,7 @@ function generateClosuresExtractLeadingPhpDocType(string $text): string
     $previousWasSpace = false;
 
     for ($i = 0; $i < $length; $i++) {
-        $ch = $text[$i];
+        $ch = $chars[$i];
 
         if ($quote !== null) {
             $result .= $ch;
@@ -169,12 +156,12 @@ function generateClosuresExtractLeadingPhpDocType(string $text): string
             continue;
         }
 
-        if (\ctype_space($ch)) {
+        if (generateClosuresIsWhitespace($ch)) {
             $j = $i;
-            while ($j < $length && \ctype_space($text[$j])) {
+            while ($j < $length && generateClosuresIsWhitespace($chars[$j])) {
                 $j++;
             }
-            $next = $j < $length ? $text[$j] : '';
+            $next = $j < $length ? $chars[$j] : '';
 
             $inside = $paren > 0 || $bracket > 0 || $brace > 0 || $angle > 0;
             $nextIsOperator = $next === '|' || $next === '&' || ($next === ':' && $lastSignificant === ')');
@@ -411,6 +398,68 @@ function toClosureSignature(string $signature): string
     return (string) \preg_replace('#^function\s+[^\s(]+#', '\\Closure', $signature);
 }
 
+/**
+ * @return string[]
+ */
+function generateClosuresDocLines(string $doc): array
+{
+    $doc = \trim($doc);
+    if ($doc === '') {
+        return [];
+    }
+
+    $lines = \preg_split('/\R/u', $doc);
+    if ($lines === false) {
+        $lines = \preg_split('/\R/', $doc) ?: [];
+    }
+
+    $result = [];
+    foreach ($lines as $line) {
+        $line = (string) \preg_replace('#^\s*/\*\*\s*#', '', $line);
+        $line = (string) \preg_replace('#\s*\*/\s*$#', '', $line);
+        $line = (string) \preg_replace('#^\s*\*\s?#', '', $line);
+        $result[] = $line;
+    }
+
+    return $result;
+}
+
+function generateClosuresIsExcludedDocTag(string $tagName): bool
+{
+    // TODO убарть regex, использовать регистронезависимые подстроки
+    // @phpstan-assert-if-true
+    // @phpstan-assert-if-false
+    // @psalm-assert-if-true
+    // @psalm-assert-if-false
+    return (bool) \preg_match(
+        '/^(?:'
+            . '(?:(?:phpstan|psalm)-)?(?:param|param-out|return|template(?:-covariant|-contravariant)?)'
+            . '|(?:(?:phpstan|psalm)-assert(?:-if-(?:true|false))?)'
+            . '|(?:(?:phpstan|psalm)-(?:self|this)-out)'
+            . '|(?:(?:phpstan|psalm)-if-this-is)'
+            . ')$/',
+        \strtolower($tagName)
+    );
+}
+
+/**
+ * @return string[]
+ */
+function generateClosuresSplitChars(string $text): array
+{
+    $chars = \preg_split('//u', $text, -1, \PREG_SPLIT_NO_EMPTY);
+    if ($chars === false) {
+        return $text === '' ? [] : \str_split($text);
+    }
+
+    return $chars;
+}
+
+function generateClosuresIsWhitespace(string $char): bool
+{
+    return $char !== '' && \preg_match('/^\s$/u', $char) === 1;
+}
+
 $links = include __DIR__ . '/links.php';
 $parser = (new ParserFactory())->createForHostVersion();
 $traverser = new NodeTraverser;
@@ -444,7 +493,7 @@ foreach ((new Finder())->files()->in($pathToClosureDir)->name('*.php') as $file)
 foreach ($links as $link) {
     $methods = [];
 
-    if(!\is_dir($link['path'])){
+    if (!\is_dir($link['path'])) {
         continue;
     }
 

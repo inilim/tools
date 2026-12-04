@@ -126,8 +126,7 @@ final class Exp
     }
 
     /**
-     * INFO Используем расширение xmlreader, не потребляет память, но скорость �
-     * уже по сравнению с excelReadCellsBySheetId()
+     * INFO Используем расширение xmlreader, не потребляет память, но скорость хуже по сравнению с excelReadCellsBySheetId()
      * INFO PHP7.4 100_000 записей примерно 2 минуты PHP8.4 1.5 минуты
      * @author inilim
      * @todo tests
@@ -193,9 +192,7 @@ final class Exp
     }
 
     /**
-     * Хеширование файла на основе размера файла, начала содержимого и конца, экспериментальная альтернатива функции hash_file, дабы ускорить �
-     * еширование больши�
-     * файлов
+     * Хеширование файла на основе размера файла, начала содержимого и конца, экспериментальная альтернатива функции hash_file, дабы ускорить хеширование больших файлов
      * @author inilim
      * @throws \InvalidArgumentException
      * @throws \Exception
@@ -248,9 +245,6 @@ final class Exp
 
     /**
      * @author inilim
-     * @psalm-assert-if-true object $value
-     * @phpstan-assert-if-true object $value
-     * проверяет что обьект является ресурсным для методов ***ViaSqlite();
      * @return \Closure($value): bool
      */
     static function isResObjJsonSqlite(): \Closure
@@ -366,9 +360,7 @@ final class Exp
 
     /**
      * @author inilim
-     * Создает временный файл sqlite в котором содержится json из файла $pathToFile, для последующи�
-     * вызовов связанны�
-     * функций
+     * Создает временный файл sqlite в котором содержится json из файла $pathToFile, для последующих вызовов связанных функций
      * Значительно экономит ОЗУ, но медленее чем json_decode()
      * @todo tests
      * @ext PDO pdo_sqlite

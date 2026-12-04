@@ -157,8 +157,6 @@ final class Enum
     /**
      * @author Inilim
      * @deprecated use Check::enumCase
-     * @psalm-assert-if-true \UnitEnum $value
-     * @phpstan-assert-if-true \UnitEnum $value
      * @template T of mixed
      * @return \Closure($v): bool
      */
