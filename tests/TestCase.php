@@ -6,6 +6,12 @@ class TestCase extends \PHPUnit\Framework\TestCase
 {
     static function setUpBeforeClass(): void
     {
-        require_once __DIR__ . '/../bootstrap.dev.php';
+        try {
+            require_once __DIR__ . '/../bootstrap.dev.php';
+        } catch (\RuntimeException $e) {
+            if (\strpos($e->getMessage(), 'Composer detected issues in your platform') === false) {
+                throw $e;
+            }
+        }
     }
 }

@@ -27,7 +27,7 @@ function json_validate(string $json, int $depth = 512, int $flags = 0): bool
         throw new \Error(\sprintf('PF::json_validate(): Argument #2 ($depth) must be less than %d', $json_max_depth));
     }
 
-    \json_decode($json, null, $depth, $flags);
+    \json_decode($json, true, $depth, $flags);
 
     return \JSON_ERROR_NONE === \json_last_error();
 }

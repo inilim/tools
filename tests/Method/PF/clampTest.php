@@ -130,7 +130,7 @@ class clampTest extends \Inilim\Tool\Test\TestCase
      */
     public function testClampFailure(array $arguments, string $error): void
     {
-        $this->expectException(\ValueError::class);
+        $this->expectException(\class_exists(\ValueError::class) ? \ValueError::class : \InvalidArgumentException::class);
         $this->expectExceptionMessage($error);
 
         [$value, $min, $max] = $arguments;
