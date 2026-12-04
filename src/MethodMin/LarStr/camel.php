@@ -3,7 +3,7 @@
 namespace Inilim\Tool\Method\LarStr{function camel($value){$c=&\Inilim\Tool\Method\LarStr\__state()-> camelCache;return $c[$value]?? $c[$value]=\Inilim\Tool\Method\LarStr\lcfirst(\Inilim\Tool\Method\LarStr\studly($value));}if(!\Inilim\Tool\LarStr::__definedIfNot('isAscii')){
     function isAscii($value){return \Inilim\Tool\Method\Str\is_ascii((string) $value);}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('lcfirst')){
-    function lcfirst($string){return \mb_lcfirst($string,'UTF-8');}
+    function lcfirst($string){$first=\mb_substr($string,0,1,'UTF-8');return \mb_strtolower($first,'UTF-8').\mb_substr($string,1,null,'UTF-8');}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('lower')){
     function lower($value){return \mb_strtolower($value,'UTF-8');}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('replace')){
@@ -11,7 +11,7 @@ namespace Inilim\Tool\Method\LarStr{function camel($value){$c=&\Inilim\Tool\Meth
     }if(!\Inilim\Tool\LarStr::__definedIfNot('studly')){
     function studly($value,bool $normalize=false){if($normalize){$value=\preg_replace_callback('/(^|[-_ \s])([A-Z]+)(?=[-_ \s]|$)/u',static fn($m)=>$m[1].\Inilim\Tool\Method\LarStr\lower($m[2]),$value);}$key=$value;$studlyCache=&\Inilim\Tool\Method\LarStr\__state()-> studlyCache;if(isset($studlyCache[$key])){return $studlyCache[$key];}$words=\preg_split('/\s+/u',\Inilim\Tool\Method\LarStr\replace(['-','_'],' ',$value),-1,\PREG_SPLIT_NO_EMPTY);$studlyWords=\array_map(static fn($word)=>\Inilim\Tool\Method\LarStr\ucfirst($word),$words);return $studlyCache[$key]=\implode('',$studlyWords);}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('ucfirst')){
-    function ucfirst($string){return \mb_ucfirst($string,'UTF-8');}
+    function ucfirst($string){$first=\mb_substr($string,0,1,'UTF-8');return \mb_strtoupper($first,'UTF-8').\mb_substr($string,1,null,'UTF-8');}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('__replaceWhileIgnoringCase')){
     function __replaceWhileIgnoringCase($search,$replace,$subject){if(!\is_array($search)&&\is_array($replace)){return \str_ireplace($search,$replace,$subject);}$searches=\is_array($search)?\array_values($search):[$search];if(\Inilim\Tool\Method\PF\array_all($searches,'\Inilim\Tool\Method\LarStr\isAscii')){return \str_ireplace($search,$replace,$subject);}$replacements=\is_array($replace)?\array_values($replace):\array_fill(0,\count($searches),$replace);foreach([... $searches,... $replacements,... (array) $subject]as $value){if(!\preg_match('//u',(string) $value)){return \str_ireplace($search,$replace,$subject);}}foreach($searches as $index=>$term){$term=(string) $term;if($term===''){continue;}$replacement=(string)($replacements[$index]?? '');$subject=\Inilim\Tool\Method\LarStr\isAscii($term)?\str_ireplace($term,$replacement,$subject):\preg_replace_callback('/'.\preg_quote($term,'/').'/iu',static fn()=>$replacement,$subject);}return $subject;}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('__state')){

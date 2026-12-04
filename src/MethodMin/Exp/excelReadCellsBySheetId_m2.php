@@ -136,7 +136,7 @@ namespace Inilim\Tool\Method\Exp{function excelReadCellsBySheetId_m2($pathToFile
     }if(!\Inilim\Tool\PF::__definedIfNot('array_first')){
     function array_first(array $array){if(\Inilim\Tool\Method\Check\php85()){return \array_first($array);}foreach($array as $value){return $value;}return null;}
     }if(!\Inilim\Tool\PF::__definedIfNot('json_validate')){
-    function json_validate(string $json,int $depth=512,int $flags=0):bool{if(\Inilim\Tool\Method\Check\php83()){return \json_validate($json,$depth,$flags);}if(0!==$flags&&\defined('JSON_INVALID_UTF8_IGNORE')&&\JSON_INVALID_UTF8_IGNORE!==$flags){throw new \Error('PF::json_validate(): Argument #3 ($flags) must be a valid flag (allowed flags: JSON_INVALID_UTF8_IGNORE)');}if($depth<=0){throw new \Error('PF::json_validate(): Argument #2 ($depth) must be greater than 0');}$json_max_depth=0x7fffffff;if($depth>$json_max_depth){throw new \Error(\sprintf('PF::json_validate(): Argument #2 ($depth) must be less than %d',$json_max_depth));}\json_decode($json,null,$depth,$flags);return \JSON_ERROR_NONE===\json_last_error();}
+    function json_validate(string $json,int $depth=512,int $flags=0):bool{if(\Inilim\Tool\Method\Check\php83()){return \json_validate($json,$depth,$flags);}if(0!==$flags&&\defined('JSON_INVALID_UTF8_IGNORE')&&\JSON_INVALID_UTF8_IGNORE!==$flags){throw new \Error('PF::json_validate(): Argument #3 ($flags) must be a valid flag (allowed flags: JSON_INVALID_UTF8_IGNORE)');}if($depth<=0){throw new \Error('PF::json_validate(): Argument #2 ($depth) must be greater than 0');}$json_max_depth=0x7fffffff;if($depth>$json_max_depth){throw new \Error(\sprintf('PF::json_validate(): Argument #2 ($depth) must be less than %d',$json_max_depth));}\json_decode($json,true,$depth,$flags);return \JSON_ERROR_NONE===\json_last_error();}
     }if(!\Inilim\Tool\PF::__definedIfNot('str_ends_with')){
     function str_ends_with(string $haystack,string $needle):bool{if(\Inilim\Tool\Method\Check\php80()){return \str_ends_with($haystack,$needle);}if(''===$needle||$needle===$haystack){return true;}if(''===$haystack){return false;}$needleLength=\strlen($needle);return $needleLength<=\strlen($haystack)&&0===\substr_compare($haystack,$needle,-$needleLength);}
     }}namespace Inilim\Tool\Method\LarArr{if(!\Inilim\Tool\LarArr::__definedIfNot('accessible')){
@@ -154,5 +154,5 @@ namespace Inilim\Tool\Method\Exp{function excelReadCellsBySheetId_m2($pathToFile
     }}namespace Inilim\Tool\Method\LarStr{if(!\Inilim\Tool\LarStr::__definedIfNot('substr')){
     function substr($string,$start,$length=null,$encoding='UTF-8'){return \mb_substr($string,$start,$length,$encoding);}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('ucfirst')){
-    function ucfirst($string){return \mb_ucfirst($string,'UTF-8');}
+    function ucfirst($string){$first=\mb_substr($string,0,1,'UTF-8');return \mb_strtoupper($first,'UTF-8').\mb_substr($string,1,null,'UTF-8');}
     }}

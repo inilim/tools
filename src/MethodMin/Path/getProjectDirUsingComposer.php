@@ -15,5 +15,5 @@ namespace Inilim\Tool\Method\Path{function getProjectDirUsingComposer():?string{
     }}namespace Inilim\Tool\Method\LarStr{if(!\Inilim\Tool\LarStr::__definedIfNot('substr')){
     function substr($string,$start,$length=null,$encoding='UTF-8'){return \mb_substr($string,$start,$length,$encoding);}
     }if(!\Inilim\Tool\LarStr::__definedIfNot('ucfirst')){
-    function ucfirst($string){return \mb_ucfirst($string,'UTF-8');}
+    function ucfirst($string){$first=\mb_substr($string,0,1,'UTF-8');return \mb_strtoupper($first,'UTF-8').\mb_substr($string,1,null,'UTF-8');}
     }}
