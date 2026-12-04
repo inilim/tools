@@ -4,6 +4,7 @@ use Inilim\Tool\PF;
 use Inilim\Tool\Str;
 use Symfony\Component\Finder\Finder;
 
+// Проверка на синтаксические ошибки в коде
 class SyntaxCheckTest extends \Inilim\Tool\Test\TestCase
 {
     /**
