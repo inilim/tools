@@ -423,12 +423,24 @@ final class PF
     }
 
     /**
-     * @return \Closure()
+     * @author inilim/tools
+     * @return \Closure(): void
+     */
+    static function preg_error_clear_last(): \Closure
+    {
+        $closure = _PF::__asClosure('preg_error_clear_last');
+        /** @var \Closure(): void $closure */
+        return $closure;
+    }
+
+    /**
+     * @author symfony/polyfill
+     * @return \Closure(): string
      */
     static function preg_last_error_msg(): \Closure
     {
         $closure = _PF::__asClosure('preg_last_error_msg');
-        /** @var \Closure() $closure */
+        /** @var \Closure(): string $closure */
         return $closure;
     }
 

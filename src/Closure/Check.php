@@ -154,6 +154,17 @@ final class Check
     }
 
     /**
+     * @author inilim/tools
+     * @return \Closure(string $string): bool
+     */
+    static function encodingUtf8(): \Closure
+    {
+        $closure = _Check::__asClosure('encodingUtf8');
+        /** @var \Closure(string $string): bool $closure */
+        return $closure;
+    }
+
+    /**
      * @author Inilim
      * @template T of mixed
      * @return \Closure($v): bool

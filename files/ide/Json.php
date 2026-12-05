@@ -5,6 +5,13 @@ namespace Inilim\Tool;
 class Json
 {
         /**
+ * @author inilim/tools
+ */
+    static function clearLastError(): void {
+        throw new \Exception;
+    }
+
+        /**
  * @param mixed $default
  * @return mixed
  */
@@ -30,7 +37,7 @@ class Json
         /**
  * @return array{code:int,msg:string}
  */
-    static function getLastError() {
+    static function getLastError(): array {
         throw new \Exception;
     }
 
@@ -39,15 +46,12 @@ class Json
         throw new \Exception;
     }
 
-        /**
- * @return string
- */
-    static function getLastErrorMsg() {
+        
+    static function getLastErrorMsg(): string {
         throw new \Exception;
     }
 
         /**
- * вернет null если json не валидный
  * @return ?string
  */
     static function getNativeTypeFromJson(?string $v): ?string {
@@ -55,7 +59,6 @@ class Json
     }
 
         /**
- * вернет null если json не валидный
  * @return ?string
  */
     static function getTypeFromJson(?string $v): ?string {
@@ -134,7 +137,7 @@ class Json
  * @param string $json A JSON formatted object definition
  * @return string The nicely formatted JSON definition
  */
-    static function prettyPrint(string $json) {
+    static function prettyPrint(string $json): string {
         throw new \Exception;
     }
 

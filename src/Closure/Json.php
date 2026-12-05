@@ -10,6 +10,17 @@ use Inilim\Tool\Json as _Json;
 final class Json
 {
     /**
+     * @author inilim/tools
+     * @return \Closure(): void
+     */
+    static function clearLastError(): \Closure
+    {
+        $closure = _Json::__asClosure('clearLastError');
+        /** @var \Closure(): void $closure */
+        return $closure;
+    }
+
+    /**
      * @return \Closure(?string $json, string $dotKey, mixed $default = null)
      */
     static function dataGetFromJson(): \Closure
@@ -40,12 +51,12 @@ final class Json
     }
 
     /**
-     * @return \Closure()
+     * @return \Closure(): array
      */
     static function getLastError(): \Closure
     {
         $closure = _Json::__asClosure('getLastError');
-        /** @var \Closure() $closure */
+        /** @var \Closure(): array $closure */
         return $closure;
     }
 
@@ -60,17 +71,16 @@ final class Json
     }
 
     /**
-     * @return \Closure()
+     * @return \Closure(): string
      */
     static function getLastErrorMsg(): \Closure
     {
         $closure = _Json::__asClosure('getLastErrorMsg');
-        /** @var \Closure() $closure */
+        /** @var \Closure(): string $closure */
         return $closure;
     }
 
     /**
-     * вернет null если json не валидный
      * @return \Closure(?string $v): ?string
      */
     static function getNativeTypeFromJson(): \Closure
@@ -81,7 +91,6 @@ final class Json
     }
 
     /**
-     * вернет null если json не валидный
      * @return \Closure(?string $v): ?string
      */
     static function getTypeFromJson(): \Closure
@@ -205,12 +214,12 @@ final class Json
     /**
      * @author <http://stackoverflow.com/questions/6054033/pretty-printing-json-with-php>
      * @todo tests
-     * @return \Closure(string $json)
+     * @return \Closure(string $json): string
      */
     static function prettyPrint(): \Closure
     {
         $closure = _Json::__asClosure('prettyPrint');
-        /** @var \Closure(string $json) $closure */
+        /** @var \Closure(string $json): string $closure */
         return $closure;
     }
 

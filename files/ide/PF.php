@@ -351,9 +351,16 @@ class PF
     }
 
         /**
- * @return string
+ * @author inilim/tools
  */
-    static function preg_last_error_msg() {
+    static function preg_error_clear_last(): void {
+        throw new \Exception;
+    }
+
+        /**
+ * @author symfony/polyfill
+ */
+    static function preg_last_error_msg(): string {
         throw new \Exception;
     }
 

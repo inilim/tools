@@ -148,6 +148,13 @@ class Check
     }
 
         /**
+ * @author inilim/tools
+ */
+    static function encodingUtf8(string $string): bool {
+        throw new \Exception;
+    }
+
+        /**
  * @author Inilim
  * @template T of mixed
  * @psalm-assert-if-true \UnitEnum $value
