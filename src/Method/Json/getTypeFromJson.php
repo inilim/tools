@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Inilim\Tool\Method\Json;
 
 /**
- * вернет null если json не валидный
  * @return ?string
  */
 function getTypeFromJson(?string $v): ?string

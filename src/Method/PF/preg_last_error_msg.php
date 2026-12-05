@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Inilim\Tool\Method\PF;
 
 /**
- * @return string
+ * @author symfony/polyfill
  */
-function preg_last_error_msg()
+function preg_last_error_msg(): string
 {
     if (\Inilim\Tool\Method\Check\php80()) {
         return \preg_last_error_msg();

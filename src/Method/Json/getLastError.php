@@ -7,7 +7,7 @@ namespace Inilim\Tool\Method\Json;
 /**
  * @return array{code:int,msg:string}
  */
-function getLastError()
+function getLastError(): array
 {
     return [
         'code' => \json_last_error(),

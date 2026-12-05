@@ -10,7 +10,7 @@ namespace Inilim\Tool\Method\Json;
  * @param string $json A JSON formatted object definition
  * @return string The nicely formatted JSON definition
  */
-function prettyPrint(string $json)
+function prettyPrint(string $json): string
 {
 	$result = '';
 	$level = 0;

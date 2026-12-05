@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 namespace Inilim\Tool\Method\Json;
 
-/**
- * @return string
- */
-function getLastErrorMsg()
+function getLastErrorMsg(): string
 {
     return \json_last_error_msg();
 }

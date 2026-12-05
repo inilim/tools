@@ -24,7 +24,7 @@ function tryDecode(
     } catch (\JsonException $e) {
         return $default;
     }
-    if (\json_last_error() !== \JSON_ERROR_NONE) {
+    if (\Inilim\Tool\Method\Json\hasError()) {
         return $default;
     }
     return $v;

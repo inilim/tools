@@ -20,7 +20,7 @@ function tryEncode($v, int $flags = 0, int $depth = 512, $default = null)
     } catch (\JsonException $e) {
         return $default;
     }
-    if ($json === false) {
+    if (false === $json) {
         return $default;
     }
     return $json;
