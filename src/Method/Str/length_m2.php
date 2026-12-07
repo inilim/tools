@@ -15,6 +15,7 @@ function length_m2(string $value): int
 }
 
 
+// TODO данный метод не отработает на других кодировках
 
 // $res = Other::timedMsCall(static function () {
 //     for ($i = 0; $i < 1_000_000; $i++) {
