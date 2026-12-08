@@ -302,7 +302,7 @@ Build entry points:
 
 ```bash
 php build/build.php
-php build/autoide.php
+php build/generate_stubs.php
 ```
 
 Composer shortcuts:
@@ -317,7 +317,7 @@ Windows batch script:
 
 ```bat
 @echo off
-(php build\build.php & php build\autoide.php) > build.out 2>&1
+(php build\build.php & php build\generate_stubs.php) > build.out 2>&1
 ```
 
 The project also defines `build.bat` for running both build steps and redirecting all output to `build.out`.
@@ -368,9 +368,9 @@ The templates used for generation include:
 - `withDepsGroupNamespace.twig` for methods with dependencies grouped by namespace.
 - `withDeps.twig` and `withDepsVar.twig` as additional build templates.
 
-### build/autoide.php
+### build/generate_stubs.php
 
-`build/autoide.php` generates IDE stubs under `files/ide/`.
+`build/generate_stubs.php` generates IDE stubs under `files/ide/`.
 
 It:
 
@@ -407,7 +407,7 @@ or:
 
 ```bash
 php build/build.php
-php build/autoide.php
+php build/generate_stubs.php
 ```
 
 9. Run tests and static analysis.
@@ -528,7 +528,7 @@ composer build:ide
 or:
 
 ```bash
-php build/autoide.php
+php build/generate_stubs.php
 ```
 
 ### Dependency function missing

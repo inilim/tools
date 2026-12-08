@@ -1,1 +1,1 @@
-php build\autoide.php > build-stubs.out 2>&1
+php build\generate_stubs.php > build-stubs.out 2>&1
