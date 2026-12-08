@@ -1,592 +1,701 @@
-# Inilim Tools
+# PHP Functions Universe - LLM Reference Guide
 
-Language: English
+## Overview
+`inilim/tools` is a comprehensive PHP library containing hundreds of utility functions with lazy loading system. Functions are loaded only when first called, minimizing memory usage and improving performance.
 
-## Typed Closure Proxies
+**Repository:** inilim/tools  
+**PHP Version:** >=7.4  
+**Type:** Standalone library (no dependencies required)
 
-`build/generate_closures.php` scans `src/Method/` with Symfony Finder and generates `Inilim\Tool\Closure\<Tool>` classes under `src/Closure/`. Each static method returns a `\Closure` with an explicit `@return \Closure(...): ...` docblock, so IDE autocomplete and PHPStan can see parameter and return types. Native PHP types are merged with PHPDoc `@param` / `@return` types and `@template` declarations, so types that exist only in docblocks are preserved in the closure signature:
-
-```php
-use Inilim\Tool\Closure\Arr as ArrClosure;
-
-$sortBy = ArrClosure::sortBy();
-```
-
-Generated closure accessors also preserve the source method's description and non-signature PHPDoc tags such as `@deprecated`, `@author`, `@throws`, `@ext`, `@psalm-pure`, and `@see`. Signature-only tags (`@param`, `@return`, and `@template`) are consumed to build the closure signature and are not duplicated.
-
-
-Assertion and method-context PHPDoc tags (`@phpstan-assert*`, `@psalm-assert*`, `@param-out`, `@phpstan-self-out`, `@psalm-self-out`, `@phpstan-this-out`, `@psalm-this-out`, and `@phpstan-if-this-is`/`@psalm-if-this-is`) are dropped from generated closure factory docblocks so parameter assertions do not leak onto parameterless methods.
-Run `php build/generate_closures.php` after changing a method signature or its PHPDoc types. `src/Closure/` is generated output and should be committed to git like `src/MethodMin/`.
-
-This file is the machine-oriented project guide for LLM agents and automated code assistants. It explains the purpose, architecture, runtime behavior, build pipeline, source layout, extension rules, and development workflow of the Inilim Tools project.
-
-## Project Summary
-
-Inilim Tools is a PHP library that exposes a large collection of utility functions through a compact set of public tool classes such as `Arr`, `Str`, `File`, `Path`, `Integer`, `Json`, `Time`, and others.
-
-The central idea is lazy loading:
-
-- Public code calls static methods like `Arr::sortBy(...)`.
-- The public class does not physically declare every method.
-- Calls are resolved through `LazyMethodAbstract::__callStatic()`.
-- The corresponding implementation file is loaded only on the first call.
-- The loaded method is cached in memory for the rest of the request.
-
-This keeps unused utility code out of memory and avoids loading a large monolithic file on every request.
-
-## Requirements
-
-- PHP `>= 7.4`.
-- Required PHP extension: `ext-mbstring`.
-- Optional extensions are used only by methods that need them:
-  - `ext-zip` for `Zip`.
-  - `ext-xml` / DOM support for `Xml`.
-  - `ext-json` for JSON-related helpers.
-  - `ext-intl` where applicable.
-
-The Composer package name is `inilim/tools`.
+---
 
 ## Installation
-
-With Composer:
 
 ```bash
 composer require inilim/tools
 ```
 
-The package uses PSR-4 autoloading for:
+Or without Composer - just include the files directly.
 
-```text
-Inilim\Tool\ => src/
-```
+---
 
-The human README also states that the library can be used without Composer. In that case, include the generated class definitions from `src/all.php` and keep the generated `src/MethodMin` directory available for lazy loading.
+## Core Architecture
 
-With Composer:
+### Lazy Loading System
+All functions are organized into tool classes that extend `LazyMethodAbstract`. Functions are loaded on-demand from minified files in `src/MethodMin/{ClassName}/{functionName}.php`.
 
-```php
-require __DIR__ . '/vendor/autoload.php';
-```
+### Available Tool Classes
 
-Without Composer, follow the existing project integration pattern and include:
+| Class | Namespace | Description |
+|-------|-----------|-------------|
+| **File** | `\Inilim\Tool\File` | File operations (read, write, cache, JSON) |
+| **Path** | `\Inilim\Tool\Path` | Path manipulation and info |
+| **Arr** | `\Inilim\Tool\Arr` | Array utilities (Laravel-style) |
+| **LarArr** | `\Inilim\Tool\LarArr` | Laravel array helpers |
+| **Integer** / **Num** | `\Inilim\Tool\Integer` | Number formatting, validation |
+| **Double** | `\Inilim\Tool\Double` | Float operations |
+| **Str** | `\Inilim\Tool\Str` | String manipulation |
+| **LarStr** | `\Inilim\Tool\LarStr` | Laravel string helpers |
+| **Json** | `\Inilim\Tool\Json` | JSON encode/decode with error handling |
+| **Data** | `\Inilim\Tool\Data` | Data patterns, alphabets, MIME types |
+| **FS** | `\Inilim\Tool\FS` | Filesystem operations |
+| **Zip** | `\Inilim\Tool\Zip` | ZIP archive operations |
+| **Xml** | `\Inilim\Tool\Xml` | XML/DOM manipulation |
+| **Obj** | `\Inilim\Tool\Obj` | Object and iterator utilities |
+| **Time** | `\Inilim\Tool\Time` | Time/date conversions |
+| **ID** | `\Inilim\Tool\ID` | UUID generation (v4, v7) |
+| **Assert** | `\Inilim\Tool\Assert` | Assertions (webmozarts/assert style) |
+| **Check** | `\Inilim\Tool\Check` | Type checking utilities |
+| **Enum** | `\Inilim\Tool\Enum` | PHP Enum helpers |
+| **Refl** | `\Inilim\Tool\Refl` | Reflection utilities |
+| **Exp** | `\Inilim\Tool\Exp` | Experimental/advanced functions |
+| **Other** | `\Inilim\Tool\Other` | Miscellaneous utilities |
+| **VD** | `\Inilim\Tool\VD` | Debug functions (d, dd, de, trace) |
+| **PF** | `\Inilim\Tool\PF` | PHP polyfills |
+| **Sql** | `\Inilim\Tool\Sql` | SQL utilities |
+| **Lar** | `\Inilim\Tool\Lar` | Laravel general helpers |
+| **LarExp** | `\Inilim\Tool\LarExp` | Laravel experimental |
 
-```php
-require __DIR__ . '/src/all.php';
-```
+---
 
-The lazy loader still requires files from `src/MethodMin/<Tool>/<method>.php` at runtime, so that directory must be present.
+## Usage Patterns
 
-## Basic Usage
+### 1. Standard Static Call (Lazy Loading)
+
+Functions are called as static methods. The function file is loaded automatically on first call.
 
 ```php
 use Inilim\Tool\Arr;
+use Inilim\Tool\File;
 use Inilim\Tool\Str;
 use Inilim\Tool\Json;
 
-$sorted = Arr::sortBy($items, 'name');
-$className = Str::studly('user_profile');
+// Array operations
+$result = Arr::get($array, 'user.name', 'default');
+$filtered = Arr::where($array, fn($v) => $v > 10);
 
-if (Json::is($payload)) {
-    // Json::is() is an alias for Json::isJson()
-}
+// File operations
+$content = File::get('/path/to/file.txt');
+File::put('/path/to/file.txt', 'content');
+
+// String operations
+$camel = Str::camel('hello_world');
+$contains = Str::contains('hello world', 'world');
+
+// JSON operations
+$data = Json::decode('{"key":"value"}');
+$encoded = Json::encode($data);
 ```
 
-Unknown methods throw a `RuntimeException`:
+### 2. Closure Proxies (RECOMMENDED for loops/hot paths)
+
+**⚠️ IMPORTANT:** For loops or frequently called code, use Closure proxies instead of static calls. Static calls go through `__callStatic()` which has overhead.
 
 ```php
-throw new \RuntimeException(
-    'Call to undefined method Inilim\Tool\Method\\' . static::NAME . '\\' . $name
-);
-```
+use Inilim\Tool\Closure\Arr as ArrClosure;
+use Inilim\Tool\Closure\Str as StrClosure;
+use Inilim\Tool\Closure\File as FileClosure;
 
-## Lazy Loading Model
+// Get closure once, use many times
+$sortBy = ArrClosure::sortBy();
+$get = FileClosure::get();
+$contains = StrClosure::contains();
 
-All public tool classes extend `Inilim\Tool\LazyMethodAbstract`.
-
-Each tool class defines:
-
-```php
-protected const NAME = 'Arr';
-protected const IDX  = 0;
-protected const ALIAS = [
-    'publicAlias' => 'realMethodName',
-];
-```
-
-`NAME` maps to the source namespace and generated method directory:
-
-```text
-Inilim\Tool\Arr
-    -> Inilim\Tool\Method\Arr\<method>
-    -> src/MethodMin/Arr/<method>.php
-```
-
-`IDX` identifies the cache slot used by `LazyMethodAbstract::$map`. IDs must be unique across all tool classes.
-
-`ALIAS` maps a public static call name to the real method name. For example:
-
-- `Json::is()` maps to `Json::isJson()`.
-- `Str::pascal()` maps to `Str::studly()`.
-
-The resolver flow is:
-
-1. `ToolClass::someMethod($arg)` reaches `LazyMethodAbstract::__callStatic()`.
-2. The alias map is applied.
-3. The fully qualified function name is built as `Inilim\Tool\Method\<NAME>\<method>`.
-4. If the method was already loaded, the cached callable string is returned.
-5. Otherwise `src/MethodMin/<NAME>/<method>.php` is required.
-6. If the function exists after require, it is cached and called.
-7. If the file or function is missing, `RuntimeException` is thrown.
-
-Do not call generated `Inilim\Tool\Method\...` functions directly from application code unless you are implementing the library itself or a controlled internal integration. Use the public tool classes so lazy loading, aliases, and generated dependency guards work as intended.
-
-## Closures and Performance
-
-For hot loops or repeated calls, convert a method to a closure once:
-
-```php
-use Inilim\Tool\Arr;
-
-$sortBy = Arr::__asClosure('sortBy');
-
+// Use in loop - MUCH FASTER
+$items = [/* large array */];
 foreach ($items as $item) {
-    $sortBy($item, 'key');
+    $sorted = $sortBy($item, 'key');
+}
+
+// Full example with file processing
+$getContent = FileClosure::get();
+$decode = JsonClosure::decode();
+
+foreach ($files as $file) {
+    $result = $getContent($file);
+    if ($result['exception'] === null) {
+        $data = $decode($result['result']);
+    }
 }
 ```
 
-`__asClosure()` accepts one or more method names:
+### 3. Pass by Reference Support
+
+Since calls go through `__callStatic()`, reference arguments require closure proxies:
 
 ```php
-[$sortBy, $pluck] = Arr::__asClosure('sortBy', 'pluck');
-```
-
-Behavior:
-
-- One method name returns a single `\Closure`.
-- Multiple method names return a numerically indexed array of `\Closure` objects.
-- Undefined methods throw `RuntimeException`.
-
-This is recommended when:
-
-- The method is called many times in a loop.
-- You want to avoid repeated `__callStatic()` dispatch.
-- You want a normal callable for `array_map`, `array_filter`, callbacks, or dependency injection.
-
-## Methods With Reference Parameters
-
-PHP does not pass arguments by reference through `__callStatic()`. Methods that intentionally modify an argument by reference are exposed by returning a closure from the magic call.
-
-Example:
-
-```php
-use Inilim\Tool\Arr;
+use Inilim\Tool\Closure\Arr as ArrClosure;
 
 $array = ['a' => 1, 'b' => 2];
 
-Arr::pull()($array, 'a');
-
+// Get pull closure and invoke
+ArrClosure::pull()($array, 'a');
 // $array is now ['b' => 2]
+
+// Set with reference
+$set = ArrClosure::set();
+$set($array, 'c.d.e', 'value');
 ```
 
-Use the same pattern for any generated closure-style reference method:
+---
+
+## Key Function Categories
+
+### Array Operations (Arr / LarArr)
 
 ```php
-$method = ToolClass::referenceMethod();
-$method($target, ...$args);
+// Get/Set with dot notation
+Arr::get($array, 'user.profile.name');
+Arr::set($array, 'user.profile.name', 'John');
+
+// Filtering
+Arr::where($array, fn($v, $k) => $v > 10);
+Arr::whereNotNull($array);
+Arr::reject($array, fn($v) => $v === null);
+
+// Transformation
+Arr::flatten($nestedArray);
+Arr::dot($array);           // Flatten with dot notation
+Arr::undot($array);         // Expand dot notation
+Arr::pluck($array, 'name', 'id');
+
+// Utilities
+Arr::first($array, fn($v) => $v > 10);
+Arr::last($array);
+Arr::only($array, ['key1', 'key2']);
+Arr::except($array, ['key1']);
+Arr::sortBy($array, 'field');
 ```
 
-## Public Tool Classes
-
-| Class | Area |
-| --- | --- |
-| `Arr` | Array helpers. |
-| `Assert` | Assertions and validation helpers. |
-| `Check` | Boolean/check helpers. |
-| `Data` | Generic data helpers. |
-| `Double` | Float helpers. |
-| `Enum` | Enum helpers. |
-| `Exp` | Experimental helpers. |
-| `FS` | File-system helpers. |
-| `File` | File helpers. |
-| `ID` | IDs, UUIDs, and related helpers. |
-| `Integer` | Integer helpers and database integer-range constants. |
-| `Num` | Alias class extending `Integer`. |
-| `Json` | JSON helpers. Alias: `is` -> `isJson`. |
-| `Lar` | Laravel-derived miscellaneous helpers. |
-| `LarArr` | Laravel-derived array helpers. |
-| `LarExp` | Laravel-derived experimental helpers. |
-| `LarStr` | Laravel-derived string helpers. |
-| `Other` | Miscellaneous helpers. |
-| `PF` | Polyfills. Includes `MB_CASE_*` constants. |
-| `Path` | Path helpers. |
-| `Refl` | Reflection helpers. |
-| `Sql` | SQL helpers. |
-| `Str` | String helpers. Alias: `pascal` -> `studly`. |
-| `Time` | Time/date helpers. |
-| `VD` | Simple var-dumper helpers. |
-| `Xml` | XML/DOM helpers. |
-| `Zip` | ZIP archive helpers. |
-
-`Integer` contains constants for database integer ranges, including `TINY_INT`, `SMALL_INT`, `MEDIUM_INT`, `INT`, and `BIG_INT` min/max values, string forms for values that may overflow native integer representation, and length constants.
-
-## Source of Truth
-
-The source of truth for utility functions is:
-
-```text
-src/Method/<Tool>/<method>.php
-```
-
-Each public method normally lives in its own file. The file must define a single public function whose namespace and name match the tool and file:
+### String Operations (Str / LarStr)
 
 ```php
-<?php
+// Case conversion
+Str::camel('hello_world');      // helloWorld
+Str::snake('helloWorld');       // hello_world
+Str::studly('hello_world');     // HelloWorld
+Str::kebab('helloWorld');       // hello-world
 
-namespace Inilim\Tool\Method\Str;
+// Manipulation
+Str::contains($haystack, $needle);
+Str::startsWith($string, 'prefix');
+Str::endsWith($string, 'suffix');
+Str::limit($string, 100, '...');
+Str::words($string, 10, '...');
 
-/**
- * Convert a value to studly caps case.
- *
- * @param string $value
- * @return string
- */
-function studly($value)
-{
-    // implementation
+// Utilities
+Str::random(32);
+Str::is('foo*', 'foobar');
+Str::slug('Hello World');
+Str::uuid();
+```
+
+### File Operations (File / FS)
+
+```php
+// Reading
+$result = File::get('/path/file.txt');
+// Returns: ['result' => string|null, 'exception' => Exception|null]
+
+$content = File::sharedGet('/path/file.txt');
+$data = File::json('/path/data.json');
+$lines = File::lines('/path/file.txt'); // Generator
+
+// Writing
+File::put('/path/file.txt', 'content');
+File::ensurePut('/path/file.txt', 'content'); // Creates dirs
+
+// File info
+File::size('/path/file.txt');
+File::hasSameHash($file1, $file2);
+
+// Filesystem
+FS::exists('/path');
+FS::isDir('/path');
+FS::isFile('/path');
+FS::makeDir('/path/new', recursive: true);
+```
+
+### JSON Operations (Json)
+
+```php
+// Basic operations
+$data = Json::decode($jsonString);
+$encoded = Json::encode($data);
+
+// Safe operations (no exceptions)
+$data = Json::tryDecode($json, default: []);
+$encoded = Json::tryEncode($data, default: '{}');
+
+// Type-specific decoding
+$arr = Json::tryDecodeAsArray($json);
+$int = Json::tryDecodeAsInteger($json);
+$obj = Json::tryDecodeAsObject($json);
+
+// Validation
+$isJson = Json::isJson($string);
+Json::hasError();
+Json::getLastError();
+```
+
+### Validation & Assertions (Assert / Check)
+
+```php
+use Inilim\Tool\Assert;
+use Inilim\Tool\Check;
+
+// Assertions (throw InvalidArgumentException)
+Assert::string($value);
+Assert::integer($value);
+Assert::isArray($value);
+Assert::notEmpty($value);
+Assert::email($value);
+Assert::uuid($value);
+Assert::fileExists($path);
+Assert::inArray($value, $allowed);
+
+// Null-safe variants
+Assert::nullOrString($value);
+Assert::allString($array);
+
+// Check (return bool)
+Check::isJson($string);
+Check::isIterable($value);
+Check::notEmpty($value);
+Check::php80(); // PHP version check
+```
+
+### Number Operations (Integer / Num)
+
+```php
+use Inilim\Tool\Integer;
+
+// Validation
+Integer::isInt($value);
+Integer::isBigInt($value);
+Integer::isTinyInt($value);
+Integer::isPositive($num);
+Integer::isNegative($num);
+
+// Formatting
+Integer::format(1234567.89);        // 1,234,567.89
+Integer::currency(1234.56, 'USD');  // $1,234.56
+Integer::percentage(0.15);          // 15%
+Integer::fileSize(1024);            // 1 KB
+Integer::ordinal(1);                // 1st
+
+// Utilities
+Integer::clamp($value, $min, $max);
+Integer::checkBetween($num, $min, $max);
+```
+
+### Time Operations (Time)
+
+```php
+use Inilim\Tool\Time;
+
+// Conversions
+Time::secToMs(60);           // 60000
+Time::msToSec(60000);        // 60
+Time::hoursToSec(2);         // 7200
+Time::daysSec(7);            // 604800
+
+// DateTime
+Time::secToDt(1234567890);   // DateTime
+Time::msToDt(1234567890000); // DateTime
+Time::date('Y-m-d H:i:s');
+
+// Sleep
+Time::sleepMs(100);          // Sleep 100ms
+Time::sleepRndSecs(1, 5);    // Random 1-5 seconds
+
+// Current time
+Time::unixMs();              // Current timestamp in ms
+```
+
+### ID Generation (ID)
+
+```php
+use Inilim\Tool\ID;
+
+$uuid4 = ID::uuidv4();        // Random UUID v4
+$uuid7 = ID::uuidv7();        // Time-ordered UUID v7
+$uniqId = ID::uniqEntropy();  // uniqid with entropy
+```
+
+### Enum Helpers (Enum)
+
+```php
+use Inilim\Tool\Enum;
+
+// Get all cases
+$cases = Enum::cases(Status::class);
+
+// Get names/values
+$names = Enum::names(Status::class);
+$values = Enum::values(Status::class);
+
+// Find by name/value
+$case = Enum::fromName(Status::class, 'ACTIVE');
+$case = Enum::fromValue(Status::class, 1);
+
+// Checks
+Enum::hasName(Status::class, 'ACTIVE');
+Enum::hasValue(Status::class, 1);
+Enum::in($enumCase, [$case1, $case2]);
+```
+
+### Debug Functions (VD)
+
+```php
+use Inilim\Tool\VD;
+
+VD::d($var1, $var2);          // Dump
+VD::dd($var1, $var2);         // Dump and die
+VD::de($var1, $var2);         // Dump with exit
+VD::dde($var1, $var2);        // Dump, die with exception
+VD::trace();                   // Debug backtrace
+VD::tracee();                  // Backtrace and exit
+```
+
+---
+
+## Advanced Features
+
+### Experimental Functions (Exp)
+
+```php
+use Inilim\Tool\Exp;
+
+// JSON parsing via SQLite (memory efficient for large files)
+$data = Exp::jsonExtractViaSqlite($largeJson, '$.users[*].name');
+Exp::jsonWalkRecursiveViaSqlite($json, $callback);
+
+// Excel parsing
+$sheets = Exp::excelGetSheetsInfo($xlsxPath);
+$cells = Exp::excelReadCellsBySheetId($xlsxPath, $sheetId);
+
+// Vector operations
+$similarity = Exp::vec_cosineSimilarity($vectorA, $vectorB);
+$normalized = Exp::vec_normalize($vector);
+
+// Token counting (for AI/LLM)
+$tokenCalc = Exp::tokenCalcCL100KBase();
+$tokens = $tokenCalc($text);
+```
+
+### ZIP Operations (Zip)
+
+```php
+use Inilim\Tool\Zip;
+
+$zip = Zip::open('/path/to/file.zip');
+$stats = Zip::scan($zip);
+
+// Find files in ZIP
+$found = Zip::findFirstByCallable($zip, fn($item) => $item['name'] === 'target.xml');
+$all = Zip::findAllByCallable($zip, fn($item) => str_ends_with($item['name'], '.xml'));
+
+// Extract by condition
+Zip::extractByCallable($zip, fn($item) => $item['size'] > 1000, '/extract/path');
+```
+
+### XML Operations (Xml)
+
+```php
+use Inilim\Tool\Xml;
+
+$doc = Xml::loadFile('/path/to/file.xml');
+$el = Xml::createEl('tagName', 'value');
+Xml::appendChild($child, $parent);
+$array = Xml::domToArray($nodeList);
+$html = Xml::toHtml($node);
+```
+
+---
+
+## Error Handling Patterns
+
+### File Operations with Error Handling
+
+```php
+use Inilim\Tool\File;
+
+$result = File::get('/path/to/file.txt', throw: false);
+
+if ($result['exception'] !== null) {
+    // Handle error
+    $exception = $result['exception'];
+    foreach ($exception as $error) {
+        echo $error->getMessage();
+    }
+} else {
+    $content = $result['result'];
 }
 ```
 
-Important source conventions:
-
-- The function name must match the file basename without `.php`.
-- The namespace must be `Inilim\Tool\Method\<ToolName>`.
-- Keep the public function first and clearly defined; the build script validates the first function found in the file.
-- Use `declare(strict_types=1);` when the method is safe for strict typing. Generated bundles preserve strict types only when all bundled methods are strict.
-- Use normal docblocks for IDE stubs and generated signatures.
-- Use `@skip_build` or `@build_skip` anywhere in a source file to exclude it from generated build output.
-- Files matching the configured example-file patterns are ignored.
-- Experimental or optional-extension methods should fail in the same controlled manner as the rest of the project and should be documented.
-
-Dependencies between generated functions are resolved automatically from fully qualified `Inilim\Tool\Method\...` references and from custom `@deps(...)` docblock annotations.
-
-Example dependency annotation:
+### Try-Catch Pattern with Assertions
 
 ```php
-/**
- * @deps(\Inilim\Tool\Method\Str\someHelper)
- */
-```
+use Inilim\Tool\Assert;
 
-The build resolves dependencies recursively and writes dependency groups into the development SQLite database.
-
-## Generated Files
-
-Do not edit generated files by hand unless the task explicitly requires changing build output. Regenerate them through the build scripts.
-
-Generated or machine-maintained paths:
-
-| Path | Description |
-| --- | --- |
-| `src/MethodMin/` | Minified lazy-loaded method bundles. Generated from `src/Method/` and dependencies. |
-| `files/ide/` | Generated IDE stubs, one class file per tool. |
-| `src/all.php` | Generated file containing public class definitions for single-file loading. |
-| `files/build_dev.sqlite` | Development build database. Recreated by build. |
-| `files/cache/` | Twig cache. |
-| `build.out` | Windows build log produced by `build.bat`. |
-
-`src/MethodMin` is excluded from VS Code file/search views by `.vscode/settings.json`. Treat it as generated implementation output.
-
-## Build Pipeline
-
-Build entry points:
-
-```bash
-php build/build.php
-php build/generate_stubs.php
-```
-
-Composer shortcuts:
-
-```bash
-composer build
-composer build:method
-composer build:ide
-```
-
-Windows batch script:
-
-```bat
-@echo off
-(php build\build.php & php build\generate_stubs.php) > build.out 2>&1
-```
-
-The project also defines `build.bat` for running both build steps and redirecting all output to `build.out`.
-
-### build/build.php
-
-`build/build.php` is the main method-bundle builder.
-
-High-level steps:
-
-1. Load `build/links.php`, which registers public tool classes and their source/generated paths.
-2. Recreate the development SQLite schema from `files/sql/*.sql`.
-3. Scan each `src/Method/<Tool>` directory.
-4. Skip files containing `@skip_build` or `@build_skip`.
-5. Parse source with `nikic/php-parser`.
-6. Remove internal comments from generated function code using `CommentVisitor`.
-7. Validate that the function name matches the file name.
-8. Minify functions with the PHP code minifier unless the function has PHP attributes.
-9. Store method metadata, generated code, raw code, namespace, file path, and strict-types flag in SQLite.
-10. Resolve dependencies from fully qualified references and `@deps(...)` annotations.
-11. Store dependency groups in the `groups` table.
-12. Clear old generated files from each `src/MethodMin/<Tool>` directory.
-13. Render new lazy method bundles from Twig templates in `files/template/`.
-14. Regenerate `src/all.php` with public class definitions, including `LazyMethodAbstract` and `Num`.
-
-The build database is a development artifact. The important durable inputs are:
-
-- `build/links.php`
-- `src/Method/**/*.php`
-- `src/*.php`
-- `files/template/*.twig`
-- `files/sql/*.sql`
-- `files/psalm-type.php`
-
-### Generated Method Bundles
-
-Generated method files under `src/MethodMin` are self-contained enough for lazy loading. They may contain:
-
-- The requested main function.
-- Required dependency functions.
-- Namespace blocks grouped by dependency namespace.
-- Guards using `__definedIfNot()` to avoid redeclaring shared helper functions.
-- Strict-types declaration when all bundled methods are strict.
-
-The templates used for generation include:
-
-- `withoutDeps.twig` for methods without dependencies.
-- `withDepsGroupNamespace.twig` for methods with dependencies grouped by namespace.
-- `withDeps.twig` and `withDepsVar.twig` as additional build templates.
-
-### build/generate_stubs.php
-
-`build/generate_stubs.php` generates IDE stubs under `files/ide/`.
-
-It:
-
-1. Clears the old `files/ide` output.
-2. Scans `src/Method/<Tool>` files.
-3. Skips `@skip_build` / `@build_skip` files.
-4. Parses the first function in each file.
-5. Extracts the docblock and signature.
-6. Adds alias signatures from the public class `ALIAS` constant.
-7. Renders one stub class per tool using `files/template/ide.twig`.
-
-Generated IDE stubs make static analysis and autocomplete aware of magic methods. They contain signatures and docblocks, with bodies that throw an exception because they are only stubs.
-
-Functions whose names start with `__` are skipped by IDE stub generation and are treated as internal helpers.
-
-## Adding or Changing a Method
-
-Use this workflow:
-
-1. Add or edit a file under `src/Method/<Tool>/<method>.php`.
-2. Ensure the function name matches the file name.
-3. Ensure the namespace is `Inilim\Tool\Method\<Tool>`.
-4. Add a complete docblock and correct parameter/return types.
-5. Add `declare(strict_types=1);` if the implementation is strict-safe.
-6. Add dependency annotations only when the dependency is not discoverable from fully qualified references.
-7. If this is an alias, update `ALIAS` in the public tool class.
-8. Run the build:
-
-```bash
-composer build
-```
-
-or:
-
-```bash
-php build/build.php
-php build/generate_stubs.php
-```
-
-9. Run tests and static analysis.
-
-Do not manually create `src/MethodMin` files as the primary implementation. They will be overwritten by the build.
-
-## Adding a New Tool Class
-
-To add a new public tool class:
-
-1. Create `src/<Tool>.php`.
-2. Extend `Inilim\Tool\LazyMethodAbstract`.
-3. Define a unique `NAME`.
-4. Define a unique `IDX`.
-5. Add aliases to `ALIAS` if needed.
-6. Create `src/Method/<Tool>/`.
-7. Register the class in `build/links.php` by adding it to the `$clasess` list.
-8. Add methods under `src/Method/<Tool>/`.
-9. Run the build and IDE generation.
-
-Example skeleton:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Inilim\Tool;
-
-final class Example extends \Inilim\Tool\LazyMethodAbstract
-{
-    protected const NAME = 'Example',
-        IDX = 27;
+try {
+    Assert::string($value, 'Value must be a string');
+    Assert::notEmpty($value, 'Value cannot be empty');
+    // Process value
+} catch (\InvalidArgumentException $e) {
+    // Handle validation error
+    echo $e->getMessage();
 }
 ```
 
-IDX values must not collide with existing tool classes. Existing public IDs currently cover 0 through 26 (with `Num` as an alias of `Integer`, not a separate lazy method cache).
+---
 
-## Development Commands
+## Performance Tips
 
-The Composer scripts target a `php74` binary in the development environment:
+### DO: Use Closures in Loops
 
-```bash
-composer unit
-composer unit:check
-composer stan
-composer stan:check
+```php
+// ✅ GOOD - Get closure once
+$sortBy = \Inilim\Tool\Closure\Arr::sortBy();
+foreach ($items as $item) {
+    $sorted = $sortBy($item, 'key');
+}
+
+// ❌ BAD - Static call overhead in loop
+foreach ($items as $item) {
+    $sorted = \Inilim\Tool\Arr::sortBy($item, 'key');
+}
 ```
 
-Equivalent commands from the project:
+### DO: Use Closure for Reference Parameters
 
-```bash
-php74 vendor/bin/phpunit
-php74 vendor/bin/phpunit tests
-php74 vendor/bin/phpstan
-php74 vendor/bin/phpstan analyze
+```php
+// ✅ GOOD
+$pull = \Inilim\Tool\Closure\Arr::pull();
+$pull($array, 'key');
+
+// ❌ BAD - Won't work with references
+\Inilim\Tool\Arr::pull($array, 'key');
 ```
 
-Build commands:
+### DON'T: Load Unused Functions
 
-```bash
-composer build
-composer build:method
-composer build:ide
+The lazy loading system only loads functions when called. Don't worry about memory - unused functions consume zero resources.
+
+---
+
+## Function Naming Conventions
+
+- **`try*`** - Returns default value instead of throwing exception
+- **`*OrNull`** - Returns null on failure
+- **`*OrFalse`** - Returns false on failure
+- **`is*`** - Returns boolean
+- **`get*`** - Returns value
+- **`has*`** - Checks existence, returns boolean
+- **`*_m2`, `*_m3`** - Alternative implementations (method 2, method 3)
+- **`*_v2`** - Version 2 of function (usually improved)
+
+---
+
+## Database Constants (Integer)
+
+```php
+use Inilim\Tool\Integer;
+
+// MySQL integer type boundaries
+Integer::TINY_INT_MAX;          // 127
+Integer::TINY_INT_UNSIGNED_MAX; // 255
+Integer::SMALL_INT_MAX;         // 32767
+Integer::INT_MAX;               // 2147483647
+Integer::BIG_INT_MAX;           // 9223372036854775807
+
+// Length constants
+Integer::TINY_INT_MAX_LENGHT;   // 3
+Integer::INT_MAX_LENGHT;        // 10
+Integer::BIG_INT_MAX_LENGHT;    // 19
 ```
 
-Test and benchmark namespace roots:
+---
 
-```text
-Inilim\Tool\Test\  => tests/
-Inilim\Tool\Bench\ => bench/src/
-Inilim\Tool\Build\ => build/src/
+## Polyfills (PF)
+
+Provides modern PHP functions for older versions:
+
+```php
+use Inilim\Tool\PF;
+
+PF::str_contains($haystack, $needle);
+PF::str_starts_with($string, $prefix);
+PF::str_ends_with($string, $suffix);
+PF::array_is_list($array);
+PF::array_find($array, $callback);
+PF::json_validate($json);
+PF::mb_trim($string);
+PF::mb_ucfirst($string);
 ```
 
-## Development Rules
+---
 
-- Keep `readme.md` up to date when it exists.
-- Keep `llms.txt` up to date and write it in English.
-- Prefer the established source layout and build scripts over manually editing generated output.
-- Keep public method names, file names, and namespaces aligned.
-- Preserve compatibility with PHP 7.4.
-- Do not add runtime dependencies without a clear need; the core library aims to be dependency-light.
-- Use optional-extension helpers only when the relevant extension is available.
-- Use `@skip_build` or `@build_skip` only for intentionally excluded source files.
-- Add `@deps(...)` when a dependency is not expressed as a fully qualified call or class reference.
-- Document behavior, side effects, exceptions, and reference arguments in docblocks.
-- For methods with reference arguments, document and preserve the closure-returning call pattern.
-- For hot paths, expose and document the `__asClosure()` usage pattern.
-- Keep generated IDE stubs and lazy bundles reproducible by running both builders.
-- Rebuild after changing `build/links.php`, public class constants, method files, or templates.
+## Build System (For Contributors)
 
-## Common Issues
-
-### Undefined method at runtime
-
-Possible causes:
-
-- Typo in the method name.
-- Missing alias mapping.
-- Missing generated file under `src/MethodMin/<Tool>/<method>.php`.
-- The source method was excluded with `@skip_build` or `@build_skip`.
-- The build was not run after adding the method.
-
-Run:
+The library uses a build system to generate:
+- Minified function files (`src/MethodMin/`)
+- Closure proxies (`src/Closure/`)
+- Stub files for IDE support (`files/stubs/`)
 
 ```bash
-composer build
-```
+# Run full build
+php build/build.php
 
-### Missing IDE signature
+# Generate only closures
+php build/generate_closures.php
 
-Run:
-
-```bash
-composer build:ide
-```
-
-or:
-
-```bash
+# Generate only stubs
 php build/generate_stubs.php
+
+# Check for missing tests
+php build/checkTests.php
 ```
 
-### Dependency function missing
+---
 
-Add a fully qualified `Inilim\Tool\Method\...` reference if possible. If the dependency is indirect, add `@deps(...)` and rebuild.
+## Common Use Cases
 
-### Build validation error
-
-Check that:
-
-- The method file name matches the function name.
-- The function is in the expected namespace.
-- The public class is registered in `build/links.php`.
-- The `IDX` value is unique.
-- The source file does not accidentally contain a conflicting top-level function.
-
-### Reference argument not modified
-
-Remember:
+### Processing Large JSON Files
 
 ```php
-ToolClass::method($target);
+use Inilim\Tool\Exp;
+
+// Memory-efficient JSON parsing via SQLite
+$result = Exp::jsonExtractViaSqlite($largeJsonString, '$.data[*].id');
+
+// Walk through JSON without loading into memory
+Exp::jsonWalkRecursiveViaSqlite(
+    $jsonString,
+    function($key, $value, $type, $fullkey) {
+        if ($type === 'string' && str_contains($value, 'search')) {
+            echo "Found at: $fullkey\n";
+        }
+    }
+);
 ```
 
-does not pass `$target` by reference through `__callStatic()`.
-
-Use:
+### Batch File Processing
 
 ```php
-ToolClass::method()($target, ...$args);
+use Inilim\Tool\Closure\File as FileClosure;
+use Inilim\Tool\Closure\Json as JsonClosure;
+
+$getFile = FileClosure::get();
+$decodeJson = JsonClosure::tryDecodeAsArray();
+
+foreach ($filePaths as $path) {
+    $result = $getFile($path);
+    if ($result['exception'] === null) {
+        $data = $decodeJson($result['result'], []);
+        // Process $data
+    }
+}
 ```
 
-## Design Constraints and Notes for AI Agents
+### Data Validation Pipeline
 
-- The public API is intentionally magic-method based.
-- IDE and static-analysis visibility comes from generated stubs, not from real methods in the public classes.
-- The generated function namespace is an implementation namespace, not the primary application API.
-- A method can be ordinary, aliased, dependency-bundled, closure-returning, or strict-type-sensitive.
-- Never assume that adding a file under `src/Method` alone is enough; the build must regenerate `src/MethodMin` and IDE stubs.
-- Never assume that editing `src/MethodMin` is durable; it is generated output.
-- When changing a public tool class constant such as `NAME`, `IDX`, or `ALIAS`, rebuild both method bundles and IDE stubs.
-- When adding a new tool class, update `build/links.php` and choose an unused `IDX`.
-- The SQLite build database is disposable and may be recreated.
-- Generated method files may contain multiple namespace blocks and guarded functions due to dependency bundling.
-- The project targets PHP 7.4; do not introduce syntax or features requiring newer PHP unless the project explicitly decides to raise the platform.
+```php
+use Inilim\Tool\Assert;
+use Inilim\Tool\Check;
 
-## Documentation
-
-Human-facing README content currently lives under:
-
-```text
-readme/en/readme.md
+function validateUserInput(array $input): bool
+{
+    try {
+        Assert::keyExists($input, 'email');
+        Assert::keyExists($input, 'age');
+        
+        Assert::email($input['email']);
+        Assert::integer($input['age']);
+        Assert::range($input['age'], 18, 120);
+        
+        return true;
+    } catch (\InvalidArgumentException $e) {
+        return false;
+    }
+}
 ```
 
-The root `llms.txt` is the English machine-oriented explanation for LLM agents and automated development tools.
+---
 
-Keep both files consistent when architecture, public classes, build behavior, or required development workflow changes.
+## Type System (Psalm Types)
 
-## License
+The library uses Psalm type annotations. Import types from `TypeMain`, `TypeFile`, `TypeArr`, etc.:
 
-No license information is present in the supplied project context. Do not infer or add a license without confirmation from the project owner.
+```php
+/**
+ * @psalm-import-type Return_get from \TypeFile
+ * @return Return_get
+ */
+function myFunction(): array
+{
+    return File::get('/path/to/file');
+}
+```
+
+---
+
+## Notes for LLMs
+
+1. **Always prefer Closure proxies** for loops or hot paths
+2. **Static calls are fine** for one-off operations
+3. **File::get() returns array** with 'result' and 'exception' keys
+4. **Assert functions throw** `\InvalidArgumentException`
+5. **Check functions return** boolean
+6. **`try*` functions** return default value instead of throwing
+7. **Reference parameters** require closure proxy pattern
+8. **All functions are lazy-loaded** - no performance penalty for unused functions
+9. **PHP 7.4+ compatible** - no PHP 8+ only syntax in public API
+10. **mbstring extension** required for many string functions
+
+---
+
+## Quick Reference - Most Used Functions
+
+```php
+// Arrays
+Arr::get($arr, 'key.nested', 'default')
+Arr::set($arr, 'key.nested', 'value')
+Arr::where($arr, fn($v) => $v > 0)
+Arr::pluck($arr, 'value', 'key')
+Arr::first($arr, fn($v) => $v['active'])
+Arr::sortBy($arr, 'field')
+
+// Strings
+Str::contains($str, 'needle')
+Str::camel($str)
+Str::snake($str)
+Str::limit($str, 100)
+Str::random(32)
+
+// Files
+File::get($path)
+File::put($path, $content)
+File::json($path)
+File::delete($path)
+
+// JSON
+Json::decode($json)
+Json::encode($data)
+Json::tryDecode($json, default: [])
+
+// Validation
+Assert::string($value)
+Assert::notEmpty($value)
+Check::isJson($value)
+
+// Numbers
+Integer::format(1234567)
+Integer::currency(99.99, 'USD')
+Integer::fileSize(1024)
+
+// Debug
+VD::d($var)
+VD::dd($var)
+```
