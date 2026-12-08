@@ -859,6 +859,16 @@ final class Str
     }
 
     /**
+     * @return \Closure(string $s): string
+     */
+    static function removeEmptyLines(): \Closure
+    {
+        $closure = _Str::__asClosure('removeEmptyLines');
+        /** @var \Closure(string $s): string $closure */
+        return $closure;
+    }
+
+    /**
      * @return \Closure(string $url)
      */
     static function removeWww(): \Closure

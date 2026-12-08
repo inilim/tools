@@ -621,6 +621,12 @@ class Str
     }
 
         /**
+ */
+    static function removeEmptyLines(string $s): string {
+        throw new \Exception;
+    }
+
+        /**
  * @return string
  */
     static function removeWww(string $url) {
