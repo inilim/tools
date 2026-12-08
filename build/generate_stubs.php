@@ -98,7 +98,7 @@ Dump::init();
 // 
 // ------------------------------------------------------------------
 
-foreach (\glob(\DIR_ROOT . '/files/ide/*') as $file) {
+foreach (\glob(\DIR_ROOT . '/files/stubs/*') as $file) {
     \unlink($file);
     \clearstatcache(false, $file);
 }
@@ -132,7 +132,7 @@ foreach ($links as $link) {
 
     $fileFuncs = \glob($link['path'] . '/*.php');
     // \shuffle($fileFuncs);
-    $fileDoc    = \sprintf(\DIR_ROOT . '/files/ide/%s.php', \basename($link['tool']));
+    $fileDoc    = \sprintf(\DIR_ROOT . '/files/stubs/%s.php', \basename($link['tool']));
     $alias      = getAlias($link['tool']);
     $alias      = \array_combine(\array_values($alias), \array_keys($alias));
     // ------------------------------------------------------------------
@@ -252,7 +252,7 @@ foreach ($links as $link) {
         } // alias
     } // foreach ($fileFuncs as $fileFunc)
 
-    $body = $twig->render('ide.twig', [
+    $body = $twig->render('stub.twig', [
         'link'    => $link,
         'methods' => $result,
     ]);
