@@ -1,0 +1,29 @@
+parameters:
+    stubFiles:
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/File.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Path.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Arr.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Integer.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Double.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Data.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Str.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Other.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Json.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/FS.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Zip.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Refl.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/ID.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Time.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Obj.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Assert.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Exp.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Enum.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/VD.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Check.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/PF.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Xml.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Sql.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/LarArr.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/Lar.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/LarStr.php
+        - %currentWorkingDirectory%/vendor/inilim/tools/files/stubs/LarExp.php

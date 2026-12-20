@@ -19,6 +19,23 @@ Or without Composer - just include the files directly.
 
 ---
 
+## PHPStan Integration
+
+The library ships generated stubs in `files/stubs/`. PHPStan does not automatically read them, so include the package's stub-only config in your project's `phpstan.neon`:
+
+```neon
+includes:
+    - vendor/inilim/tools/phpstan-stubs.neon
+```
+
+If you use `phpstan/extension-installer`, the config is discovered automatically via `composer.json` (`extra.phpstan.includes`).
+
+**Important:** `phpstan-stubs.neon` contains ONLY `parameters.stubFiles` — no `level`, `paths`, `excludePaths`, `ignoreErrors`, or `includes`. If the library itself ever adds its own `phpstan.neon` (for internal analysis), that file is a separate thing and is NOT auto-included by consumers — it can never pollute your project's rules.
+
+This makes static methods like `Inilim\Tool\Time::unixMs()` visible to PHPStan.
+
+---
+
 ## Core Architecture
 
 ### Lazy Loading System

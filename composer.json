@@ -38,7 +38,12 @@
       "phpunit/*",
       "phpstan/*",
       "myclabs/*"
-    ]
+    ],
+    "phpstan": {
+      "includes": [
+        "phpstan-stubs.neon"
+      ]
+    }
   },
   "suggest": {
     "ext-zip": "TODO ...",
