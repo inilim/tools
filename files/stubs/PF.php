@@ -106,7 +106,11 @@ class PF
         throw new \Exception;
     }
 
-        
+        /**
+ * @template T
+ * @psalm-assert list<T> $array
+ * @phpstan-assert list<T> $array
+ */
     static function array_is_list(array $array): bool {
         throw new \Exception;
     }

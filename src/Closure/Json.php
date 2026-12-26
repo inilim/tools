@@ -41,6 +41,28 @@ final class Json
     }
 
     /**
+     * @throws \RuntimeException
+     * @return \Closure(string $json, \JSON_* $flags = 0, int $depth = 512): array
+     */
+    static function decodeAsArrayOrFail(): \Closure
+    {
+        $closure = _Json::__asClosure('decodeAsArrayOrFail');
+        /** @var \Closure(string $json, \JSON_* $flags = 0, int $depth = 512): array $closure */
+        return $closure;
+    }
+
+    /**
+     * @throws \RuntimeException
+     * @return \Closure(string $json, \JSON_* $flags = 0, int $depth = 512): array
+     */
+    static function decodeAsListOrFail(): \Closure
+    {
+        $closure = _Json::__asClosure('decodeAsListOrFail');
+        /** @var \Closure(string $json, \JSON_* $flags = 0, int $depth = 512): array $closure */
+        return $closure;
+    }
+
+    /**
      * @return \Closure(mixed $v, int $flags = 0, int $depth = 512)
      */
     static function encode(): \Closure

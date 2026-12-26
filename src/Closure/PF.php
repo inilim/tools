@@ -91,6 +91,7 @@ final class PF
     }
 
     /**
+     * @template T
      * @return \Closure(array $array): bool
      */
     static function array_is_list(): \Closure

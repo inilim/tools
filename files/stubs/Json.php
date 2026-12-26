@@ -27,6 +27,26 @@ class Json
     }
 
         /**
+ * @param \JSON_* $flags
+ * @return mixed[]
+ * 
+ * @throws \RuntimeException
+ */
+    static function decodeAsArrayOrFail(string $json, int $flags = 0, int $depth = 512): array {
+        throw new \Exception;
+    }
+
+        /**
+ * @param \JSON_* $flags
+ * @return list<mixed>
+ * 
+ * @throws \RuntimeException
+ */
+    static function decodeAsListOrFail(string $json, int $flags = 0, int $depth = 512): array {
+        throw new \Exception;
+    }
+
+        /**
  * @param mixed $v
  * @return string|false
  */
